@@ -4,7 +4,7 @@ An AI-powered agricultural assistant. A farmer uploads photos of a crop, and the
 
 Built with Groq LLMs, LangChain, LangGraph, FAISS, Hugging Face embeddings, an MCP tool server, FastAPI and Streamlit.
 
-**Deployed Link** https://kisaan-ai.streamlit.app/
+**Deployed Link** https://kisaanai.streamlit.app/
 
 ---
 
