@@ -5,81 +5,81 @@
   },
   "overall": {
     "questions": 30,
-    "hit_rate": 0.1,
-    "mrr": 0.051,
-    "crop_hit_rate": 0.4,
-    "duplicate_rate": 0.32
+    "hit_rate": 0.6,
+    "mrr": 0.497,
+    "crop_hit_rate": 0.8,
+    "duplicate_rate": 0.0
   },
   "by_category": {
     "Apple___Apple_scab": {
       "questions": 3,
-      "hit_rate": 0.0,
-      "mrr": 0.0,
+      "hit_rate": 1.0,
+      "mrr": 0.833,
       "crop_hit_rate": 1.0,
-      "duplicate_rate": 0.4
+      "duplicate_rate": 0.0
     },
     "Corn__maize____Common_rust_": {
       "questions": 3,
       "hit_rate": 1.0,
-      "mrr": 0.511,
+      "mrr": 0.611,
       "crop_hit_rate": 1.0,
-      "duplicate_rate": 0.333
+      "duplicate_rate": 0.0
     },
     "Grape___Black_rot": {
       "questions": 3,
       "hit_rate": 0.0,
       "mrr": 0.0,
-      "crop_hit_rate": 0.333,
-      "duplicate_rate": 0.267
+      "crop_hit_rate": 1.0,
+      "duplicate_rate": 0.0
     },
     "Pepper,_bell___Bacterial_spot": {
       "questions": 3,
-      "hit_rate": 0.0,
-      "mrr": 0.0,
-      "crop_hit_rate": 0.0,
-      "duplicate_rate": 0.267
+      "hit_rate": 0.333,
+      "mrr": 0.333,
+      "crop_hit_rate": 0.333,
+      "duplicate_rate": 0.0
     },
     "Potato___Early_blight": {
       "questions": 3,
-      "hit_rate": 0.0,
-      "mrr": 0.0,
-      "crop_hit_rate": 0.667,
-      "duplicate_rate": 0.333
+      "hit_rate": 0.667,
+      "mrr": 0.667,
+      "crop_hit_rate": 1.0,
+      "duplicate_rate": 0.0
     },
     "Potato___Late_blight": {
       "questions": 3,
-      "hit_rate": 0.0,
-      "mrr": 0.0,
-      "crop_hit_rate": 0.333,
-      "duplicate_rate": 0.267
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "crop_hit_rate": 1.0,
+      "duplicate_rate": 0.0
     },
     "Strawberry___Leaf_scorch": {
       "questions": 3,
       "hit_rate": 0.0,
       "mrr": 0.0,
       "crop_hit_rate": 0.0,
-      "duplicate_rate": 0.267
+      "duplicate_rate": 0.0
     },
     "Tomato___Early_blight": {
       "questions": 3,
-      "hit_rate": 0.0,
-      "mrr": 0.0,
-      "crop_hit_rate": 0.333,
-      "duplicate_rate": 0.333
+      "hit_rate": 0.667,
+      "mrr": 0.417,
+      "crop_hit_rate": 1.0,
+      "duplicate_rate": 0.0
     },
     "Tomato___Late_blight": {
       "questions": 3,
-      "hit_rate": 0.0,
-      "mrr": 0.0,
-      "crop_hit_rate": 0.333,
-      "duplicate_rate": 0.333
+      "hit_rate": 0.333,
+      "mrr": 0.111,
+      "crop_hit_rate": 0.667,
+      "duplicate_rate": 0.0
     },
     "Tomato___healthy": {
       "questions": 3,
-      "hit_rate": 0.0,
-      "mrr": 0.0,
-      "crop_hit_rate": 0.0,
-      "duplicate_rate": 0.4
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "crop_hit_rate": 1.0,
+      "duplicate_rate": 0.0
     }
   },
   "questions": [
@@ -87,51 +87,51 @@
       "id": 1,
       "category": "Apple___Apple_scab",
       "user_query": "Why does my apple tree have dark spots on the leaves?",
-      "hit": false,
-      "reciprocal_rank": 0.0,
+      "hit": true,
+      "reciprocal_rank": 1.0,
       "crop_hit": true,
       "num_chunks": 5,
-      "num_duplicates": 2,
+      "num_duplicates": 0,
       "chunks": [
-        "Crop Issue/Question: what are some of the symptoms  and signs of CAD\nSolution/Answer: small, circular, water-soaked spots on leaves that expand into larger, dar",
-        "Crop Issue/Question: what does Cassava Anthracnose Disease: causes.\nSolution/Answer: dark spots on the leaves, stem, and root",
-        "Crop Issue/Question: what other methods can be used to control apple tree pests?\nSolution/Answer: using pheromone traps, applying insecticides, or using natural",
-        "Crop Issue/Question: what other methods can be used to control apple tree pests?\nSolution/Answer: using pheromone traps, applying insecticides, or using natural",
-        "Crop Issue/Question: what other methods can be used to control apple tree pests?\nSolution/Answer: using pheromone traps, applying insecticides, or using natural"
+        "Crop Issue/Question: What are the observable signs of Scab on Apple leaves and fruits?\nSolution/Answer: Scab symptoms on Apple leaves include olivaceous spots o",
+        "Crop Issue/Question: What is the name of the disease affecting Apple leaves and fruits, characterized by the presence of dark lesions?\nSolution/Answer: The dise",
+        "Crop Issue/Question: What are the symptoms of Scab on Apple leaves and fruits?\nSolution/Answer: Scab symptoms on Apple leaves include olivaceous spots on the lo",
+        "Crop Issue/Question: How can Soft rot be identified in Apple trees based on observable characteristics?\nSolution/Answer: Soft rot in Apple trees is characterize",
+        "Crop Issue/Question: What are the symptoms of Soft rot in Apple trees?\nSolution/Answer: Symptoms of Soft rot in Apple trees include young spots starting from th"
       ]
     },
     {
       "id": 2,
       "category": "Apple___Apple_scab",
       "user_query": "My apple leaves look scabby and black, what organic treatment can I use?",
-      "hit": false,
-      "reciprocal_rank": 0.0,
+      "hit": true,
+      "reciprocal_rank": 1.0,
       "crop_hit": true,
       "num_chunks": 5,
-      "num_duplicates": 2,
+      "num_duplicates": 0,
       "chunks": [
-        "Crop Issue/Question: what other methods can be used to control apple tree pests?\nSolution/Answer: using pheromone traps, applying insecticides, or using natural",
-        "Crop Issue/Question: what other methods can be used to control apple tree pests?\nSolution/Answer: using pheromone traps, applying insecticides, or using natural",
-        "Crop Issue/Question: what other methods can be used to control apple tree pests?\nSolution/Answer: using pheromone traps, applying insecticides, or using natural",
-        "Crop Issue/Question: what are some of the symptoms  and signs of CAD\nSolution/Answer: small, circular, water-soaked spots on leaves that expand into larger, dar",
-        "Crop Issue/Question: what are some of the challenges in growing apples?\nSolution/Answer: � Apple seedlings are imported and costly\n� Birds and thieves are givin"
+        "Crop Issue/Question: What are the symptoms of Scab on Apple leaves and fruits?\nSolution/Answer: Scab symptoms on Apple leaves include olivaceous spots on the lo",
+        "Crop Issue/Question: What are the observable signs of Scab on Apple leaves and fruits?\nSolution/Answer: Scab symptoms on Apple leaves include olivaceous spots o",
+        "Crop Issue/Question: How can Scab in Apple trees be effectively managed?\nSolution/Answer: Scab in Apple trees can be effectively managed through various strateg",
+        "Crop Issue/Question: How can Scab in Apple trees be effectively managed?\nSolution/Answer: Scab in Apple trees can be effectively managed by implementing various",
+        "Crop Issue/Question: What's the name of the disease affecting Apple leaves and fruits, characterized by dark lesions?\nSolution/Answer: Scab, caused by Venturia "
       ]
     },
     {
       "id": 3,
       "category": "Apple___Apple_scab",
       "user_query": "Is this disease going to spread to my apple fruit too?",
-      "hit": false,
-      "reciprocal_rank": 0.0,
+      "hit": true,
+      "reciprocal_rank": 0.5,
       "crop_hit": true,
       "num_chunks": 5,
-      "num_duplicates": 2,
+      "num_duplicates": 0,
       "chunks": [
-        "Crop Issue/Question: which other way can farmers control soil borne diseases.\nSolution/Answer:  Incorporate organic matter such as compost and manure into the s",
-        "Crop Issue/Question: what other methods can be used to control apple tree pests?\nSolution/Answer: using pheromone traps, applying insecticides, or using natural",
-        "Crop Issue/Question: what other methods can be used to control apple tree pests?\nSolution/Answer: using pheromone traps, applying insecticides, or using natural",
-        "Crop Issue/Question: what other methods can be used to control apple tree pests?\nSolution/Answer: using pheromone traps, applying insecticides, or using natural",
-        "Crop Issue/Question: how can a farmer control pest and disease.\nSolution/Answer: use of resistant varieties"
+        "Crop Issue/Question: What pests and diseases pose a threat to apple trees, and how can they be controlled?\nSolution/Answer: Apple trees are susceptible to pests",
+        "Crop Issue/Question: What are common pests and diseases affecting apple trees, and how can I manage them?\nSolution/Answer: Common apple pests include apple magg",
+        "Crop Issue/Question: What's the name of the disease affecting Apple trees, characterized by powdery white patches on various parts?\nSolution/Answer: Powdery mil",
+        "Crop Issue/Question: What's the name of the disease affecting Apple trees, characterized by powdery white patches on various parts?\nSolution/Answer: The disease",
+        "Crop Issue/Question: What is the term used to describe the disease that impacts Apple trees, resulting in powdery white patches?\nSolution/Answer: The disease th"
       ]
     },
     {
@@ -142,12 +142,12 @@
       "reciprocal_rank": 1.0,
       "crop_hit": true,
       "num_chunks": 5,
-      "num_duplicates": 1,
+      "num_duplicates": 0,
       "chunks": [
         "Crop Issue/Question: what is the characteristics of Common rust maize diseas.\nSolution/Answer: yellowing and browning of the leaves, with characteristic reddish",
         "Crop Issue/Question: how can pest and diseases be managed in maize plants? \nSolution/Answer: use of chemical or organic pesticides and fungicides, as well as pr",
-        "Crop Issue/Question: how can pest and diseases be managed in maize plants? \nSolution/Answer: use of chemical or organic pesticides and fungicides, as well as pr",
         "Crop Issue/Question: which maize disease survive well in warm and humid weather.\nSolution/Answer: Gray leaf spot",
+        "Crop Issue/Question: list symptoms of maize streak disease.\nSolution/Answer: Stunted growth: Infected maize plants often exhibit stunted growth compared to heal",
         "Crop Issue/Question: What are the common pests and diseases that affect maize?\nSolution/Answer: armyworms, cutworms, and aphids, while diseases such as corn smu"
       ]
     },
@@ -159,13 +159,13 @@
       "reciprocal_rank": 0.3333333333333333,
       "crop_hit": true,
       "num_chunks": 5,
-      "num_duplicates": 1,
+      "num_duplicates": 0,
       "chunks": [
         "Crop Issue/Question: how can pest and diseases be managed in maize plants? \nSolution/Answer: use of chemical or organic pesticides and fungicides, as well as pr",
-        "Crop Issue/Question: how can pest and diseases be managed in maize plants? \nSolution/Answer: use of chemical or organic pesticides and fungicides, as well as pr",
+        "Crop Issue/Question: how can you improve red soil for maize growing.\nSolution/Answer: Incorporate organic matter into the soil, such as farm yard manure, compos",
         "Crop Issue/Question: what is the characteristics of Common rust maize diseas.\nSolution/Answer: yellowing and browning of the leaves, with characteristic reddish",
         "Crop Issue/Question: what is the importane of organic farming?\nSolution/Answer: This approach seeks to minimize the use of synthetic chemicals and promote the h",
-        "Crop Issue/Question: what are organic fertilizers?\nSolution/Answer: organic fertilizers, which are made from natural materials such as manure and compost"
+        "Crop Issue/Question: what Crop residues can be used to make farmyard manure.\nSolution/Answer: maize stalks, bean stems, and rice straw"
       ]
     },
     {
@@ -173,16 +173,16 @@
       "category": "Corn__maize____Common_rust_",
       "user_query": "Will this rust reduce my maize yield significantly?",
       "hit": true,
-      "reciprocal_rank": 0.2,
+      "reciprocal_rank": 0.5,
       "crop_hit": true,
       "num_chunks": 5,
-      "num_duplicates": 3,
+      "num_duplicates": 0,
       "chunks": [
         "Crop Issue/Question: how can you improve red soil for maize growing.\nSolution/Answer: Incorporate organic matter into the soil, such as farm yard manure, compos",
-        "Crop Issue/Question: how can you improve red soil for maize growing.\nSolution/Answer: Incorporate organic matter into the soil, such as farm yard manure, compos",
-        "Crop Issue/Question: how can you improve red soil for maize growing.\nSolution/Answer: Incorporate organic matter into the soil, such as farm yard manure, compos",
-        "Crop Issue/Question: how can you improve red soil for maize growing.\nSolution/Answer: Incorporate organic matter into the soil, such as farm yard manure, compos",
-        "Crop Issue/Question: what is the characteristics of Common rust maize diseas.\nSolution/Answer: yellowing and browning of the leaves, with characteristic reddish"
+        "Crop Issue/Question: what is the characteristics of Common rust maize diseas.\nSolution/Answer: yellowing and browning of the leaves, with characteristic reddish",
+        "Crop Issue/Question: How can i improve clay soil for maize production\nSolution/Answer: Add organic matter: Incorporating organic matter, such as compost or well",
+        "Crop Issue/Question: How can i improve fertility of soil for proper production of maize without application of fertilizer\nSolution/Answer: Organic matter incorp",
+        "Crop Issue/Question: what are the advantages of leaving maize stallk in the garden after harvesting\nSolution/Answer: Organic matter: Maize stalks can contribute"
       ]
     },
     {
@@ -191,15 +191,15 @@
       "user_query": "My grape leaves have brown circular spots, what disease is this?",
       "hit": false,
       "reciprocal_rank": 0.0,
-      "crop_hit": false,
+      "crop_hit": true,
       "num_chunks": 5,
-      "num_duplicates": 1,
+      "num_duplicates": 0,
       "chunks": [
-        "Crop Issue/Question: what are some of the symptoms  and signs of CAD\nSolution/Answer: small, circular, water-soaked spots on leaves that expand into larger, dar",
-        "Crop Issue/Question: what does Cassava Anthracnose Disease: causes.\nSolution/Answer: dark spots on the leaves, stem, and root",
-        "Crop Issue/Question: what are the characteristics of CBSD infection.\nSolution/Answer: yellow-brown streaks or patches on the stem, which can extend to the leave",
-        "Crop Issue/Question: name the steps the farmer can use to control pest after detection the garden.\nSolution/Answer: Identify the disease: Try to identify the sp",
-        "Crop Issue/Question: name the steps the farmer can use to control pest after detection the garden.\nSolution/Answer: Identify the disease: Try to identify the sp"
+        "Crop Issue/Question: What are the symptoms of downy mildew in grapes?\nSolution/Answer: Irregular, yellowish, translucent spots on the upper surface of the leave",
+        "Crop Issue/Question: What are the symptoms of Bird’s Eye Spot/Anthracnose in grapes?\nSolution/Answer: The disease appears first as dark red spots on the berry, ",
+        "Crop Issue/Question: What are the symptoms of Bird’s Eye Spot/Anthracnose in grapes?\nSolution/Answer: Bird’s Eye Spot/Anthracnose in grapes presents initially a",
+        "Crop Issue/Question: What is the pathogen causing Bird’s Eye Spot/Anthracnose in grapes?\nSolution/Answer: The pathogen is Gloeosporium ampelophagum (Elsinoe amp",
+        "Crop Issue/Question: What disease is characterized by circular lesions with yellow halos on leaves, twigs, and fruits of citrus trees?\nSolution/Answer: The dise"
       ]
     },
     {
@@ -210,13 +210,13 @@
       "reciprocal_rank": 0.0,
       "crop_hit": true,
       "num_chunks": 5,
-      "num_duplicates": 2,
+      "num_duplicates": 0,
       "chunks": [
-        "Crop Issue/Question: How can I improve the quality of my grapes for winemaking?\nSolution/Answer: Grape quality can be improved by careful management of the vine",
-        "Crop Issue/Question: which synthetic substances allowed in organic production.\n\nSolution/Answer: Chlorine and hydrogen peroxide",
-        "Crop Issue/Question: which synthetic substances allowed in organic production.\n\nSolution/Answer: Chlorine and hydrogen peroxide",
-        "Crop Issue/Question: what should grapes be harvested?\nSolution/Answer: when they have reached their full flavor and sugar content, but before they become overri",
-        "Crop Issue/Question: what should grapes be harvested?\nSolution/Answer: when they have reached their full flavor and sugar content, but before they become overri"
+        "Crop Issue/Question: What are the symptoms of downy mildew in grapes?\nSolution/Answer: Irregular, yellowish, translucent spots on the upper surface of the leave",
+        "Crop Issue/Question: How can powdery mildew in grapes be managed?\nSolution/Answer: Spray Inorganic sulphur 0.25% or Chinomethionate 0.1% or Dinocap 0.05%.",
+        "Crop Issue/Question: How can Bird’s Eye Spot/Anthracnose in grapes be managed?\nSolution/Answer: Removal of infected twigs and application of Copper oxychloride ",
+        "Crop Issue/Question: How can powdery mildew in grapes be effectively controlled?\nSolution/Answer: Powdery mildew in grapes can be effectively controlled by spra",
+        "Crop Issue/Question: How can downy mildew in grapes be managed?\nSolution/Answer: Spray Bordeaux mixture 1% or Metalaxyl + Mancozeb 0.4%"
       ]
     },
     {
@@ -225,15 +225,15 @@
       "user_query": "What organic spray can I use for black rot on grapevines?",
       "hit": false,
       "reciprocal_rank": 0.0,
-      "crop_hit": false,
+      "crop_hit": true,
       "num_chunks": 5,
-      "num_duplicates": 1,
+      "num_duplicates": 0,
       "chunks": [
-        "Crop Issue/Question: what other measures can a farmer use to control root rot.\nSolution/Answer: Use of fungicides",
-        "Crop Issue/Question: For diseases such as bean rust or bacterial blight, when can a farmer spray?\nSolution/Answer: the best time to spray is before the onset of",
-        "Crop Issue/Question: For diseases such as bean rust or bacterial blight, when can a farmer spray?\nSolution/Answer: the best time to spray is before the onset of",
-        "Crop Issue/Question: what is the importane of organic farming?\nSolution/Answer: This approach seeks to minimize the use of synthetic chemicals and promote the h",
-        "Crop Issue/Question: name other chemicals used for seed dressing.\nSolution/Answer: imidacloprid, clothianidin, and thiamethoxam, which are neonicotinoid insecti"
+        "Crop Issue/Question: What are the recommended chemicals for spray application to control fruit rot and die back in chilli plants?\nSolution/Answer: Good control ",
+        "Crop Issue/Question: What strategies are recommended for managing powdery mildew in grapevines?\nSolution/Answer: Effective strategies for managing powdery milde",
+        "Crop Issue/Question: What measures should be taken to manage downy mildew in grapevines?\nSolution/Answer: To manage downy mildew in grapevines, it is recommende",
+        "Crop Issue/Question: How can powdery mildew in grapes be managed?\nSolution/Answer: Spray Inorganic sulphur 0.25% or Chinomethionate 0.1% or Dinocap 0.05%.",
+        "Crop Issue/Question: How can downy mildew in grapes be managed?\nSolution/Answer: Spray Bordeaux mixture 1% or Metalaxyl + Mancozeb 0.4%"
       ]
     },
     {
@@ -244,13 +244,13 @@
       "reciprocal_rank": 0.0,
       "crop_hit": false,
       "num_chunks": 5,
-      "num_duplicates": 2,
+      "num_duplicates": 0,
       "chunks": [
-        "Crop Issue/Question: which fungal disease causes yellowing and browning of the leaves, with characteristic cigar-shaped lesions\nSolution/Answer: Northern corn l",
-        "Crop Issue/Question: which fungal disease causes yellowing and browning of the leaves, with characteristic cigar-shaped lesions\nSolution/Answer: Northern corn l",
-        "Crop Issue/Question: which pest feeds on the underside of the cassava leaves, causing them to turn yellow and dry up\nSolution/Answer: Cassava green mite",
-        "Crop Issue/Question: which pest feeds on the underside of the cassava leaves, causing them to turn yellow and dry up\nSolution/Answer: Cassava green mite",
-        "Crop Issue/Question: which crop disease cause yellowing in beans plants.\nSolution/Answer:  bacterial blight and aphids"
+        "Crop Issue/Question: What are the symptoms of bacterial leaf spot in chilli plants?\nSolution/Answer: Symptoms include small circular or irregular, dark brown or",
+        "Crop Issue/Question: What are the visible signs of bacterial leaf spot infection in chilli plants?\nSolution/Answer: Visible signs of bacterial leaf spot infecti",
+        "Crop Issue/Question: Describe the appearance of lesions caused by bacterial leaf spot in chilli plants.\nSolution/Answer: Lesions caused by bacterial leaf spot i",
+        "Crop Issue/Question: which crop disease cause yellowing in beans plants.\nSolution/Answer:  bacterial blight and aphids",
+        "Crop Issue/Question: What are the symptoms of cercospora leaf spot in chilli plants?\nSolution/Answer: Symptoms include brown circular leaf lesions with small to"
       ]
     },
     {
@@ -261,12 +261,12 @@
       "reciprocal_rank": 0.0,
       "crop_hit": false,
       "num_chunks": 5,
-      "num_duplicates": 1,
+      "num_duplicates": 0,
       "chunks": [
+        "Crop Issue/Question: What management strategies can be used to control Bacterial Leaf Spot in tomato plants?\nSolution/Answer: Use disease-free seed and seedling",
         "Crop Issue/Question: what is the importane of organic farming?\nSolution/Answer: This approach seeks to minimize the use of synthetic chemicals and promote the h",
         "Crop Issue/Question: which beneficial microorganisms are contained in microbial fertilizers.\nSolution/Answer: bacteria and fungi",
         "Crop Issue/Question: name other chemicals used for seed dressing.\nSolution/Answer: imidacloprid, clothianidin, and thiamethoxam, which are neonicotinoid insecti",
-        "Crop Issue/Question: what are organic fertilizers?\nSolution/Answer: organic fertilizers, which are made from natural materials such as manure and compost",
         "Crop Issue/Question: what are organic fertilizers?\nSolution/Answer: organic fertilizers, which are made from natural materials such as manure and compost"
       ]
     },
@@ -274,51 +274,51 @@
       "id": 12,
       "category": "Pepper,_bell___Bacterial_spot",
       "user_query": "Can I still eat peppers from a plant with these spots?",
-      "hit": false,
-      "reciprocal_rank": 0.0,
-      "crop_hit": false,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "crop_hit": true,
       "num_chunks": 5,
-      "num_duplicates": 1,
+      "num_duplicates": 0,
       "chunks": [
-        "Crop Issue/Question: what is the importane of organic farming?\nSolution/Answer: This approach seeks to minimize the use of synthetic chemicals and promote the h",
-        "Crop Issue/Question: Is buying organic food better for the environment than buying food\nproduced conventionally?\n\nSolution/Answer: Ultimately, environmental sus",
-        "Crop Issue/Question: which synthetic substances allowed in organic production.\n\nSolution/Answer: Chlorine and hydrogen peroxide",
-        "Crop Issue/Question: which synthetic substances allowed in organic production.\n\nSolution/Answer: Chlorine and hydrogen peroxide",
-        "Crop Issue/Question: Which common chemical is used for seed dressing\nSolution/Answer: thiram"
+        "Crop Issue/Question: What are common pests and diseases affecting chili peppers?\nSolution/Answer: Common chili pepper pests include aphids, thrips, spider mites",
+        "Crop Issue/Question: What management practices can be implemented to control bacterial leaf spot in chilli plants?\nSolution/Answer: Seed treatment with 0.1% mer",
+        "Crop Issue/Question: What management practices can be implemented to control bacterial leaf spot in chilli plants?\nSolution/Answer: Management practices to cont",
+        "Crop Issue/Question: What environmental conditions favor the development of bacterial soft rot in chilli plants?\nSolution/Answer: Bacterial soft rot may persist",
+        "Crop Issue/Question: What management practices can be implemented to control cercospora leaf spot in chilli plants?\nSolution/Answer: Spray twice at 10-15 days i"
       ]
     },
     {
       "id": 13,
       "category": "Potato___Early_blight",
       "user_query": "My potato plant leaves have brown spots with rings inside them, what is it?",
-      "hit": false,
-      "reciprocal_rank": 0.0,
+      "hit": true,
+      "reciprocal_rank": 1.0,
       "crop_hit": true,
       "num_chunks": 5,
-      "num_duplicates": 1,
+      "num_duplicates": 0,
       "chunks": [
-        "Crop Issue/Question: what are some of the symptoms  and signs of CAD\nSolution/Answer: small, circular, water-soaked spots on leaves that expand into larger, dar",
-        "Crop Issue/Question: How can I increase the yield of my potato crop?\nSolution/Answer: Potato yield can be increased by taking steps to improve soil fertility, s",
-        "Crop Issue/Question: How can I increase the yield of my potato crop?\nSolution/Answer: Potato yield can be increased by taking steps to improve soil fertility, s",
-        "Crop Issue/Question: what does Cassava Anthracnose Disease: causes.\nSolution/Answer: dark spots on the leaves, stem, and root",
-        "Crop Issue/Question: what is the color lesions created as a result of root rot\nSolution/Answer: brown or black lesions"
+        "Crop Issue/Question: What are the symptoms of early blight in potato plants?\nSolution/Answer: Early blight presents as brown-black necrotic spots with angular o",
+        "Crop Issue/Question: What are the symptoms of late blight in potato plants?\nSolution/Answer: Late blight affects leaves, stems, and tubers. Symptoms include wat",
+        "Crop Issue/Question: What are the characteristics of the pathogen causing brown rot or bangle blight in potato plants?\nSolution/Answer: The pathogen causing bro",
+        "Crop Issue/Question: What are the symptoms of brown rot or bangle blight in potato plants and tubers?\nSolution/Answer: Symptoms include wilt during tuber format",
+        "Crop Issue/Question: What environmental conditions favor the development of brown rot or bangle blight in potato plants?\nSolution/Answer: The favorable conditio"
       ]
     },
     {
       "id": 14,
       "category": "Potato___Early_blight",
       "user_query": "How do I organically treat early blight on potato leaves?",
-      "hit": false,
-      "reciprocal_rank": 0.0,
-      "crop_hit": false,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "crop_hit": true,
       "num_chunks": 5,
-      "num_duplicates": 2,
+      "num_duplicates": 0,
       "chunks": [
-        "Crop Issue/Question: how can farmers control bacterial blight.\nSolution/Answer:  it's important to use disease-free planting material, practice good sanitation ",
-        "Crop Issue/Question: how can farmers control bacterial blight.\nSolution/Answer:  it's important to use disease-free planting material, practice good sanitation ",
-        "Crop Issue/Question: For diseases such as bean rust or bacterial blight, when can a farmer spray?\nSolution/Answer: the best time to spray is before the onset of",
-        "Crop Issue/Question: For diseases such as bean rust or bacterial blight, when can a farmer spray?\nSolution/Answer: the best time to spray is before the onset of",
-        "Crop Issue/Question: what is the importane of organic farming?\nSolution/Answer: This approach seeks to minimize the use of synthetic chemicals and promote the h"
+        "Crop Issue/Question: What management practices can be implemented to control early blight in potato plants?\nSolution/Answer: Use disease-free seed tubers for pl",
+        "Crop Issue/Question: What management practices can be implemented to control late blight in potato plants?\nSolution/Answer: Effective control involves regular s",
+        "Crop Issue/Question: How does early blight spread and survive in potato plants?\nSolution/Answer: Conidia and mycelium in the soil or debris of affected plants c",
+        "Crop Issue/Question: What are the symptoms of late blight in potato plants?\nSolution/Answer: Late blight affects leaves, stems, and tubers. Symptoms include wat",
+        "Crop Issue/Question: What are the characteristics of the pathogen causing early blight in potato plants?\nSolution/Answer: The pathogen causing early blight in p"
       ]
     },
     {
@@ -329,64 +329,64 @@
       "reciprocal_rank": 0.0,
       "crop_hit": true,
       "num_chunks": 5,
-      "num_duplicates": 2,
+      "num_duplicates": 0,
       "chunks": [
-        "Crop Issue/Question: what is the importane of organic farming?\nSolution/Answer: This approach seeks to minimize the use of synthetic chemicals and promote the h",
-        "Crop Issue/Question: How can I increase the yield of my potato crop?\nSolution/Answer: Potato yield can be increased by taking steps to improve soil fertility, s",
-        "Crop Issue/Question: How can I increase the yield of my potato crop?\nSolution/Answer: Potato yield can be increased by taking steps to improve soil fertility, s",
-        "Crop Issue/Question: Does organic farming contribute to less pollution?\nSolution/Answer: Yes",
-        "Crop Issue/Question: Does organic farming contribute to less pollution?\nSolution/Answer: Yes"
+        "Crop Issue/Question: What are the symptoms of late blight in potato plants?\nSolution/Answer: Late blight affects leaves, stems, and tubers. Symptoms include wat",
+        "Crop Issue/Question: What are the symptoms of brown rot or bangle blight in potato plants and tubers?\nSolution/Answer: Symptoms include wilt during tuber format",
+        "Crop Issue/Question: What environmental conditions favor the development of brown rot or bangle blight in potato plants?\nSolution/Answer: The favorable conditio",
+        "Crop Issue/Question: What are the characteristics of the pathogen causing brown rot or bangle blight in potato plants?\nSolution/Answer: The pathogen causing bro",
+        "Crop Issue/Question: what is the importane of organic farming?\nSolution/Answer: This approach seeks to minimize the use of synthetic chemicals and promote the h"
       ]
     },
     {
       "id": 16,
       "category": "Potato___Late_blight",
       "user_query": "My potato leaves have dark water-soaked patches spreading fast, is this serious?",
-      "hit": false,
-      "reciprocal_rank": 0.0,
+      "hit": true,
+      "reciprocal_rank": 1.0,
       "crop_hit": true,
       "num_chunks": 5,
-      "num_duplicates": 1,
+      "num_duplicates": 0,
       "chunks": [
-        "Crop Issue/Question: what are some of the symptoms  and signs of CAD\nSolution/Answer: small, circular, water-soaked spots on leaves that expand into larger, dar",
-        "Crop Issue/Question: what is the importane of organic farming?\nSolution/Answer: This approach seeks to minimize the use of synthetic chemicals and promote the h",
-        "Crop Issue/Question: what does Cassava Anthracnose Disease: causes.\nSolution/Answer: dark spots on the leaves, stem, and root",
-        "Crop Issue/Question: How can I increase the yield of my potato crop?\nSolution/Answer: Potato yield can be increased by taking steps to improve soil fertility, s",
-        "Crop Issue/Question: How can I increase the yield of my potato crop?\nSolution/Answer: Potato yield can be increased by taking steps to improve soil fertility, s"
+        "Crop Issue/Question: What are the symptoms of late blight in potato plants?\nSolution/Answer: Late blight affects leaves, stems, and tubers. Symptoms include wat",
+        "Crop Issue/Question: What management practices can be implemented to control common scab in potato plants?\nSolution/Answer: Plant only scab-free seed potatoes t",
+        "Crop Issue/Question: What are the symptoms of early blight in potato plants?\nSolution/Answer: Early blight presents as brown-black necrotic spots with angular o",
+        "Crop Issue/Question: What are the symptoms of soft rot in potato plants and tubers?\nSolution/Answer: Symptoms include black lesions at the base of the plant, sy",
+        "Crop Issue/Question: What management practices can be implemented to control black scurf in potato plants?\nSolution/Answer: Use disease-free seed tubers for pla"
       ]
     },
     {
       "id": 17,
       "category": "Potato___Late_blight",
       "user_query": "What is this disease and can it wipe out my whole potato field?",
-      "hit": false,
-      "reciprocal_rank": 0.0,
-      "crop_hit": false,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "crop_hit": true,
       "num_chunks": 5,
-      "num_duplicates": 1,
+      "num_duplicates": 0,
       "chunks": [
-        "Crop Issue/Question: which other way can farmers control soil borne diseases.\nSolution/Answer:  Incorporate organic matter such as compost and manure into the s",
-        "Crop Issue/Question: what is the importane of organic farming?\nSolution/Answer: This approach seeks to minimize the use of synthetic chemicals and promote the h",
-        "Crop Issue/Question: what is organic farming?\nSolution/Answer: method of crop production that emphasizes the use of natural and sustainable practices, such as c",
-        "Crop Issue/Question: what is organic farming?\nSolution/Answer: method of crop production that emphasizes the use of natural and sustainable practices, such as c",
-        "Crop Issue/Question: name Carbendazim fungicide that is effective against soil-borne diseases.\nSolution/Answer: Fusarium and Pythium."
+        "Crop Issue/Question: What are common diseases affecting potatoes, and how can I manage them?\nSolution/Answer: Common potato diseases include late blight, early ",
+        "Crop Issue/Question: What management practices can be implemented to control common scab in potato plants?\nSolution/Answer: Plant only scab-free seed potatoes t",
+        "Crop Issue/Question: What management strategies can be used to control soft rot in potato plants?\nSolution/Answer: Disease-free seed tubers can minimize disease",
+        "Crop Issue/Question: What management practices can be implemented to control black scurf in potato plants?\nSolution/Answer: Use disease-free seed tubers for pla",
+        "Crop Issue/Question: what is the importane of organic farming?\nSolution/Answer: This approach seeks to minimize the use of synthetic chemicals and promote the h"
       ]
     },
     {
       "id": 18,
       "category": "Potato___Late_blight",
       "user_query": "Organic treatment for late blight on potato, please advise urgently.",
-      "hit": false,
-      "reciprocal_rank": 0.0,
-      "crop_hit": false,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "crop_hit": true,
       "num_chunks": 5,
-      "num_duplicates": 2,
+      "num_duplicates": 0,
       "chunks": [
-        "Crop Issue/Question: how can farmers control bacterial blight.\nSolution/Answer:  it's important to use disease-free planting material, practice good sanitation ",
-        "Crop Issue/Question: how can farmers control bacterial blight.\nSolution/Answer:  it's important to use disease-free planting material, practice good sanitation ",
-        "Crop Issue/Question: what is the importane of organic farming?\nSolution/Answer: This approach seeks to minimize the use of synthetic chemicals and promote the h",
-        "Crop Issue/Question: which synthetic substances allowed in organic production.\n\nSolution/Answer: Chlorine and hydrogen peroxide",
-        "Crop Issue/Question: which synthetic substances allowed in organic production.\n\nSolution/Answer: Chlorine and hydrogen peroxide"
+        "Crop Issue/Question: What management practices can be implemented to control late blight in potato plants?\nSolution/Answer: Effective control involves regular s",
+        "Crop Issue/Question: What management practices can be implemented to control early blight in potato plants?\nSolution/Answer: Use disease-free seed tubers for pl",
+        "Crop Issue/Question: What are the symptoms of late blight in potato plants?\nSolution/Answer: Late blight affects leaves, stems, and tubers. Symptoms include wat",
+        "Crop Issue/Question: How does late blight spread and survive in potato plants?\nSolution/Answer: Late blight spreads through infected tubers and soil, which serv",
+        "Crop Issue/Question: What management strategies can be used to control soft rot in potato plants?\nSolution/Answer: Disease-free seed tubers can minimize disease"
       ]
     },
     {
@@ -397,13 +397,13 @@
       "reciprocal_rank": 0.0,
       "crop_hit": false,
       "num_chunks": 5,
-      "num_duplicates": 1,
+      "num_duplicates": 0,
       "chunks": [
-        "Crop Issue/Question: what are some of the symptoms  and signs of CAD\nSolution/Answer: small, circular, water-soaked spots on leaves that expand into larger, dar",
-        "Crop Issue/Question: what is the color lesions created as a result of root rot\nSolution/Answer: brown or black lesions",
-        "Crop Issue/Question: which synthetic substances allowed in organic production.\n\nSolution/Answer: Chlorine and hydrogen peroxide",
-        "Crop Issue/Question: which synthetic substances allowed in organic production.\n\nSolution/Answer: Chlorine and hydrogen peroxide",
-        "Crop Issue/Question: what are organic fertilizers?\nSolution/Answer: organic fertilizers, which are made from natural materials such as manure and compost"
+        "Crop Issue/Question: What's the disease that causes greyish-brown spots on young leaves, stems, inflorescence, and fruits?\nSolution/Answer: Anthracnose, caused ",
+        "Crop Issue/Question: What's the disease that causes brown spots with black dots on mango leaves?\nSolution/Answer: Grey Blight, caused by Pestalotia mangiferae, ",
+        "Crop Issue/Question: What are the symptoms of Freckle or Black Spot in bananas?\nSolution/Answer: Minute raised dark brown spots with black dots in the center ap",
+        "Crop Issue/Question: How does Freckle or Black Spot manifest in bananas?\nSolution/Answer: Freckle or Black Spot in bananas manifests with minute raised dark bro",
+        "Crop Issue/Question: What are the symptoms of Freckle or Black Spot in bananas?\nSolution/Answer: Symptoms of Freckle or Black Spot in bananas include minute rai"
       ]
     },
     {
@@ -414,9 +414,9 @@
       "reciprocal_rank": 0.0,
       "crop_hit": false,
       "num_chunks": 5,
-      "num_duplicates": 1,
+      "num_duplicates": 0,
       "chunks": [
-        "Crop Issue/Question: why do farmers to use chemicals\nSolution/Answer: to control weeds and insects and to produce increased amounts of vegetables, milk, or eggs",
+        "Crop Issue/Question: What management practices can be implemented to control black scurf in potato plants?\nSolution/Answer: Use disease-free seed tubers for pla",
         "Crop Issue/Question: why do farmers to use chemicals\nSolution/Answer: to control weeds and insects and to produce increased amounts of vegetables, milk, or eggs",
         "Crop Issue/Question: what is the importane of organic farming?\nSolution/Answer: This approach seeks to minimize the use of synthetic chemicals and promote the h",
         "Crop Issue/Question: how can mulching be used to prevent or control couch grass\nSolution/Answer: use a thick layer of organic mulch, such as straw or leaves, to",
@@ -431,12 +431,12 @@
       "reciprocal_rank": 0.0,
       "crop_hit": false,
       "num_chunks": 5,
-      "num_duplicates": 2,
+      "num_duplicates": 0,
       "chunks": [
         "Crop Issue/Question: why do farmers to use chemicals\nSolution/Answer: to control weeds and insects and to produce increased amounts of vegetables, milk, or eggs",
-        "Crop Issue/Question: why do farmers to use chemicals\nSolution/Answer: to control weeds and insects and to produce increased amounts of vegetables, milk, or eggs",
+        "Crop Issue/Question: What are some organic methods for controlling diseases and pests in citrus orchards?\nSolution/Answer: Organic methods for controlling disea",
         "Crop Issue/Question: what is the importane of organic farming?\nSolution/Answer: This approach seeks to minimize the use of synthetic chemicals and promote the h",
-        "Crop Issue/Question: Does organic farming contribute to less pollution?\nSolution/Answer: Yes",
+        "Crop Issue/Question: What's the major disease affecting bananas known as?\nSolution/Answer: Panama disease, caused by Fusarium oxysporum f. sp. cubense, is the m",
         "Crop Issue/Question: Does organic farming contribute to less pollution?\nSolution/Answer: Yes"
       ]
     },
@@ -444,34 +444,34 @@
       "id": 22,
       "category": "Tomato___Early_blight",
       "user_query": "My tomato leaves have brown spots with circles inside them, what disease is this?",
-      "hit": false,
-      "reciprocal_rank": 0.0,
+      "hit": true,
+      "reciprocal_rank": 0.25,
       "crop_hit": true,
       "num_chunks": 5,
-      "num_duplicates": 1,
+      "num_duplicates": 0,
       "chunks": [
-        "Crop Issue/Question: what are some of the symptoms  and signs of CAD\nSolution/Answer: small, circular, water-soaked spots on leaves that expand into larger, dar",
-        "Crop Issue/Question: How can I control the spread of fungal diseases in my tomato plants?\nSolution/Answer:  ensure good airflow around the plants by spacing the",
-        "Crop Issue/Question: How can I control the spread of fungal diseases in my tomato plants?\nSolution/Answer:  ensure good airflow around the plants by spacing the",
-        "Crop Issue/Question: which maize disease survive well in warm and humid weather.\nSolution/Answer: Gray leaf spot",
-        "Crop Issue/Question: how can pest and diseases be managed in maize plants? \nSolution/Answer: use of chemical or organic pesticides and fungicides, as well as pr"
+        "Crop Issue/Question: What are the symptoms of Bacterial Leaf Spot in tomato plants?\nSolution/Answer: Symptoms include small, brown, water-soaked circular spots ",
+        "Crop Issue/Question: What are the symptoms of Tomato Spotted Wilt Disease (TSWV)?\nSolution/Answer: Symptoms include streaking of leaves, stems, and fruits, nume",
+        "Crop Issue/Question: What management strategies can be used to control Bacterial Leaf Spot in tomato plants?\nSolution/Answer: Use disease-free seed and seedling",
+        "Crop Issue/Question: What are some common diseases affecting tomato plants, and how can they be managed?\nSolution/Answer: Common tomato diseases include early b",
+        "Crop Issue/Question: What are the symptoms of Early Blight in tomato plants?\nSolution/Answer: Early Blight, caused by Alternaria solani, manifests as small, bla"
       ]
     },
     {
       "id": 23,
       "category": "Tomato___Early_blight",
       "user_query": "What organic spray works best for early blight on tomatoes?",
-      "hit": false,
-      "reciprocal_rank": 0.0,
-      "crop_hit": false,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "crop_hit": true,
       "num_chunks": 5,
-      "num_duplicates": 2,
+      "num_duplicates": 0,
       "chunks": [
+        "Crop Issue/Question: What management strategies can be used to control Early Blight in tomato plants?\nSolution/Answer: Management strategies include removal and",
+        "Crop Issue/Question: What management practices can be implemented to control early blight in potato plants?\nSolution/Answer: Use disease-free seed tubers for pl",
         "Crop Issue/Question: For diseases such as bean rust or bacterial blight, when can a farmer spray?\nSolution/Answer: the best time to spray is before the onset of",
-        "Crop Issue/Question: For diseases such as bean rust or bacterial blight, when can a farmer spray?\nSolution/Answer: the best time to spray is before the onset of",
-        "Crop Issue/Question: why do farmers to use chemicals\nSolution/Answer: to control weeds and insects and to produce increased amounts of vegetables, milk, or eggs",
-        "Crop Issue/Question: why do farmers to use chemicals\nSolution/Answer: to control weeds and insects and to produce increased amounts of vegetables, milk, or eggs",
-        "Crop Issue/Question: what is the importane of organic farming?\nSolution/Answer: This approach seeks to minimize the use of synthetic chemicals and promote the h"
+        "Crop Issue/Question: What management strategies can be used to control Bacterial Leaf Spot in tomato plants?\nSolution/Answer: Use disease-free seed and seedling",
+        "Crop Issue/Question: What management strategies are effective against Leaf Blight (Blast)?\nSolution/Answer: Bulb treatment with Captan or Thiram 0.25% and spray"
       ]
     },
     {
@@ -480,15 +480,15 @@
       "user_query": "The older leaves at the bottom of my tomato plant are dying, is this a problem?",
       "hit": false,
       "reciprocal_rank": 0.0,
-      "crop_hit": false,
+      "crop_hit": true,
       "num_chunks": 5,
-      "num_duplicates": 2,
+      "num_duplicates": 0,
       "chunks": [
-        "Crop Issue/Question: what is the importane of organic farming?\nSolution/Answer: This approach seeks to minimize the use of synthetic chemicals and promote the h",
-        "Crop Issue/Question: Does organic farming contribute to less pollution?\nSolution/Answer: Yes",
-        "Crop Issue/Question: Does organic farming contribute to less pollution?\nSolution/Answer: Yes",
-        "Crop Issue/Question: which synthetic substances allowed in organic production.\n\nSolution/Answer: Chlorine and hydrogen peroxide",
-        "Crop Issue/Question: which synthetic substances allowed in organic production.\n\nSolution/Answer: Chlorine and hydrogen peroxide"
+        "Crop Issue/Question: What are the symptoms of Fusarium wilt in tomato plants?\nSolution/Answer: The first symptom of Fusarium wilt is clearing of the veinlets an",
+        "Crop Issue/Question: How can I prevent blossom end rot in tomato plants?\nSolution/Answer: Blossom end rot is caused by calcium deficiency or uneven soil moistur",
+        "Crop Issue/Question: What are the symptoms of Bacterial Leaf Spot in tomato plants?\nSolution/Answer: Symptoms include small, brown, water-soaked circular spots ",
+        "Crop Issue/Question: What management strategies can be used to control Bacterial Leaf Spot in tomato plants?\nSolution/Answer: Use disease-free seed and seedling",
+        "Crop Issue/Question: what is the importane of organic farming?\nSolution/Answer: This approach seeks to minimize the use of synthetic chemicals and promote the h"
       ]
     },
     {
@@ -499,13 +499,13 @@
       "reciprocal_rank": 0.0,
       "crop_hit": true,
       "num_chunks": 5,
-      "num_duplicates": 2,
+      "num_duplicates": 0,
       "chunks": [
         "Crop Issue/Question: How can I control the spread of fungal diseases in my tomato plants?\nSolution/Answer:  ensure good airflow around the plants by spacing the",
-        "Crop Issue/Question: How can I control the spread of fungal diseases in my tomato plants?\nSolution/Answer:  ensure good airflow around the plants by spacing the",
-        "Crop Issue/Question: what is the importane of organic farming?\nSolution/Answer: This approach seeks to minimize the use of synthetic chemicals and promote the h",
-        "Crop Issue/Question: Does organic farming contribute to less pollution?\nSolution/Answer: Yes",
-        "Crop Issue/Question: Does organic farming contribute to less pollution?\nSolution/Answer: Yes"
+        "Crop Issue/Question: How can I prevent blossom end rot in tomato plants?\nSolution/Answer: Blossom end rot is caused by calcium deficiency or uneven soil moistur",
+        "Crop Issue/Question: What management strategies can be used to control Bacterial Leaf Spot in tomato plants?\nSolution/Answer: Use disease-free seed and seedling",
+        "Crop Issue/Question: What management strategies can be used to control damping off in tomato plants?\nSolution/Answer: Raised seed beds should be used, and light",
+        "Crop Issue/Question: What management strategies can be used to control Septoria Leaf Spot in tomato plants?\nSolution/Answer: Management strategies include remov"
       ]
     },
     {
@@ -516,81 +516,81 @@
       "reciprocal_rank": 0.0,
       "crop_hit": false,
       "num_chunks": 5,
-      "num_duplicates": 1,
+      "num_duplicates": 0,
       "chunks": [
+        "Crop Issue/Question: What are common diseases affecting potatoes, and how can I manage them?\nSolution/Answer: Common potato diseases include late blight, early ",
         "Crop Issue/Question: which other way can farmers control soil borne diseases.\nSolution/Answer:  Incorporate organic matter such as compost and manure into the s",
         "Crop Issue/Question: what is the importane of organic farming?\nSolution/Answer: This approach seeks to minimize the use of synthetic chemicals and promote the h",
-        "Crop Issue/Question: what is organic farming?\nSolution/Answer: method of crop production that emphasizes the use of natural and sustainable practices, such as c",
-        "Crop Issue/Question: what is organic farming?\nSolution/Answer: method of crop production that emphasizes the use of natural and sustainable practices, such as c",
-        "Crop Issue/Question: Does organic farming contribute to less pollution?\nSolution/Answer: Yes"
+        "Crop Issue/Question: What management strategies can be used to control soft rot in potato plants?\nSolution/Answer: Disease-free seed tubers can minimize disease",
+        "Crop Issue/Question: What management practices can be implemented to control common scab in potato plants?\nSolution/Answer: Plant only scab-free seed potatoes t"
       ]
     },
     {
       "id": 27,
       "category": "Tomato___Late_blight",
       "user_query": "Organic emergency treatment for late blight on tomato needed urgently.",
-      "hit": false,
-      "reciprocal_rank": 0.0,
-      "crop_hit": false,
+      "hit": true,
+      "reciprocal_rank": 0.3333333333333333,
+      "crop_hit": true,
       "num_chunks": 5,
-      "num_duplicates": 2,
+      "num_duplicates": 0,
       "chunks": [
-        "Crop Issue/Question: how can farmers control bacterial blight.\nSolution/Answer:  it's important to use disease-free planting material, practice good sanitation ",
-        "Crop Issue/Question: how can farmers control bacterial blight.\nSolution/Answer:  it's important to use disease-free planting material, practice good sanitation ",
-        "Crop Issue/Question: why do farmers to use chemicals\nSolution/Answer: to control weeds and insects and to produce increased amounts of vegetables, milk, or eggs",
-        "Crop Issue/Question: why do farmers to use chemicals\nSolution/Answer: to control weeds and insects and to produce increased amounts of vegetables, milk, or eggs",
-        "Crop Issue/Question: what is the importane of organic farming?\nSolution/Answer: This approach seeks to minimize the use of synthetic chemicals and promote the h"
+        "Crop Issue/Question: What management strategies can be used to control Early Blight in tomato plants?\nSolution/Answer: Management strategies include removal and",
+        "Crop Issue/Question: What management strategies can be used to control Bacterial Leaf Spot in tomato plants?\nSolution/Answer: Use disease-free seed and seedling",
+        "Crop Issue/Question: What are some common diseases affecting tomato plants, and how can they be managed?\nSolution/Answer: Common tomato diseases include early b",
+        "Crop Issue/Question: What management strategies are effective against Leaf Blight (Blast)?\nSolution/Answer: Bulb treatment with Captan or Thiram 0.25% and spray",
+        "Crop Issue/Question: why do farmers to use chemicals\nSolution/Answer: to control weeds and insects and to produce increased amounts of vegetables, milk, or eggs"
       ]
     },
     {
       "id": 28,
       "category": "Tomato___healthy",
       "user_query": "My tomato leaves look fine to me but I want to double check, any issues?",
-      "hit": false,
-      "reciprocal_rank": 0.0,
-      "crop_hit": false,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "crop_hit": true,
       "num_chunks": 5,
-      "num_duplicates": 2,
+      "num_duplicates": 0,
       "chunks": [
+        "Crop Issue/Question: What management strategies can be used to control Bacterial Leaf Spot in tomato plants?\nSolution/Answer: Use disease-free seed and seedling",
         "Crop Issue/Question: what is the importane of organic farming?\nSolution/Answer: This approach seeks to minimize the use of synthetic chemicals and promote the h",
-        "Crop Issue/Question: Does organic farming contribute to less pollution?\nSolution/Answer: Yes",
-        "Crop Issue/Question: Does organic farming contribute to less pollution?\nSolution/Answer: Yes",
-        "Crop Issue/Question: which synthetic substances allowed in organic production.\n\nSolution/Answer: Chlorine and hydrogen peroxide",
-        "Crop Issue/Question: which synthetic substances allowed in organic production.\n\nSolution/Answer: Chlorine and hydrogen peroxide"
+        "Crop Issue/Question: What are the symptoms of Bacterial Leaf Spot in tomato plants?\nSolution/Answer: Symptoms include small, brown, water-soaked circular spots ",
+        "Crop Issue/Question: What are the symptoms of Tomato Spotted Wilt Disease (TSWV)?\nSolution/Answer: Symptoms include streaking of leaves, stems, and fruits, nume",
+        "Crop Issue/Question: Does organic farming contribute to less pollution?\nSolution/Answer: Yes"
       ]
     },
     {
       "id": 29,
       "category": "Tomato___healthy",
       "user_query": "What organic care routine should I follow to keep my tomato plants healthy?",
-      "hit": false,
-      "reciprocal_rank": 0.0,
-      "crop_hit": false,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "crop_hit": true,
       "num_chunks": 5,
-      "num_duplicates": 2,
+      "num_duplicates": 0,
       "chunks": [
+        "Crop Issue/Question: What management strategies can be used to control Bacterial Leaf Spot in tomato plants?\nSolution/Answer: Use disease-free seed and seedling",
+        "Crop Issue/Question: How can mulching benefit tomato plants, and what materials can be used?\nSolution/Answer: Mulching around tomato plants conserves soil moist",
+        "Crop Issue/Question: What are some common diseases affecting tomato plants, and how can they be managed?\nSolution/Answer: Common tomato diseases include early b",
         "Crop Issue/Question: what is the basic principle of organic farming\nSolution/Answer: keeping the soil rich with nutrients by feeding it natural fertilizers such",
-        "Crop Issue/Question: what is the basic principle of organic farming\nSolution/Answer: keeping the soil rich with nutrients by feeding it natural fertilizers such",
-        "Crop Issue/Question: what is the importane of organic farming?\nSolution/Answer: This approach seeks to minimize the use of synthetic chemicals and promote the h",
-        "Crop Issue/Question: what is organic farming?\nSolution/Answer: method of crop production that emphasizes the use of natural and sustainable practices, such as c",
-        "Crop Issue/Question: what is organic farming?\nSolution/Answer: method of crop production that emphasizes the use of natural and sustainable practices, such as c"
+        "Crop Issue/Question: what is the importane of organic farming?\nSolution/Answer: This approach seeks to minimize the use of synthetic chemicals and promote the h"
       ]
     },
     {
       "id": 30,
       "category": "Tomato___healthy",
       "user_query": "Are there early warning signs I should watch for on healthy-looking tomato leaves?",
-      "hit": false,
-      "reciprocal_rank": 0.0,
-      "crop_hit": false,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "crop_hit": true,
       "num_chunks": 5,
-      "num_duplicates": 2,
+      "num_duplicates": 0,
       "chunks": [
-        "Crop Issue/Question: why do farmers to use chemicals\nSolution/Answer: to control weeds and insects and to produce increased amounts of vegetables, milk, or eggs",
-        "Crop Issue/Question: why do farmers to use chemicals\nSolution/Answer: to control weeds and insects and to produce increased amounts of vegetables, milk, or eggs",
+        "Crop Issue/Question: What management strategies can be used to control Bacterial Leaf Spot in tomato plants?\nSolution/Answer: Use disease-free seed and seedling",
+        "Crop Issue/Question: What are the symptoms of Bacterial Leaf Spot in tomato plants?\nSolution/Answer: Symptoms include small, brown, water-soaked circular spots ",
+        "Crop Issue/Question: What are the symptoms of Tomato Spotted Wilt Disease (TSWV)?\nSolution/Answer: Symptoms include streaking of leaves, stems, and fruits, nume",
         "Crop Issue/Question: what is the importane of organic farming?\nSolution/Answer: This approach seeks to minimize the use of synthetic chemicals and promote the h",
-        "Crop Issue/Question: Does organic farming contribute to less pollution?\nSolution/Answer: Yes",
-        "Crop Issue/Question: Does organic farming contribute to less pollution?\nSolution/Answer: Yes"
+        "Crop Issue/Question: What are the symptoms of Fusarium wilt in tomato plants?\nSolution/Answer: The first symptom of Fusarium wilt is clearing of the veinlets an"
       ]
     }
   ]

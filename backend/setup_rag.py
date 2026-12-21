@@ -36,8 +36,31 @@ def get_embeddings() -> HuggingFaceEmbeddings:
 
 # --- LCEL INGESTION CHAIN ---
 
+def _dedup_key(text: str) -> str:
+    """Texts that differ only in case or whitespace count as duplicates."""
+    return " ".join(text.lower().split())
+
+
+def drop_duplicates(documents: list[Document]) -> list[Document]:
+    """Keep the first copy of each text.
+
+    The KisanVaani dataset repeats most of its rows (about 2,300 unique rows
+    out of 22,615). Duplicates would fill several of the top-k search results
+    with the same text, crowding out other relevant chunks.
+    """
+    seen = set()
+    unique = []
+    for doc in documents:
+        key = _dedup_key(doc.page_content)
+        if key not in seen:
+            seen.add(key)
+            unique.append(doc)
+    print(f"🧹 Removed {len(documents) - len(unique)} duplicates → {len(unique)} left.")
+    return unique
+
+
 def chunk_documents(documents: list[Document]) -> list[Document]:
-    """Step 1: split raw documents into ~800-char overlapping chunks."""
+    """Split documents into ~800-char overlapping chunks."""
     print("✂️  Splitting text into chunks...")
     text_splitter = RecursiveCharacterTextSplitter(chunk_size=800, chunk_overlap=150)
     chunks = text_splitter.split_documents(documents)
@@ -46,7 +69,7 @@ def chunk_documents(documents: list[Document]) -> list[Document]:
 
 
 def embed_and_store(chunks: list[Document]) -> FAISS:
-    """Step 2: embed each chunk and persist the resulting FAISS index to disk."""
+    """Embed each chunk and persist the resulting FAISS index to disk."""
     print("💾 Embedding chunks and building FAISS index...")
     vector_db = FAISS.from_documents(documents=chunks, embedding=get_embeddings())
     vector_db.save_local(str(FAISS_INDEX_DIR))
@@ -54,10 +77,13 @@ def embed_and_store(chunks: list[Document]) -> FAISS:
     return vector_db
 
 
+dedup_step = RunnableLambda(drop_duplicates)
 chunking_step = RunnableLambda(chunk_documents)
 embedding_and_storage_step = RunnableLambda(embed_and_store)
 
-ingestion_chain = chunking_step | embedding_and_storage_step
+# Duplicates are dropped again after chunking, since different documents can
+# share identical chunks.
+ingestion_chain = dedup_step | chunking_step | dedup_step | embedding_and_storage_step
 
 
 def build_vector_db():
@@ -70,10 +96,10 @@ def build_vector_db():
 
     # 2. Convert rows into LangChain Documents
     print("🔄 Converting dataset into LangChain format...")
+    # The whole dataset is used: after removing duplicates it is about the same
+    # size as the first 2,000 rows were, so building stays fast.
     documents = []
-    # Process the first 2,000 entries for a fast initial setup.
-    
-    for row in hf_dataset.select(range(2000)):
+    for row in hf_dataset:
         text_content = (
             f"Crop Issue/Question: {row['question']}\n"
             f"Solution/Answer: {row['answers']}"
@@ -84,14 +110,13 @@ def build_vector_db():
         )
         documents.append(doc)
     print(f"   → {len(documents)} documents loaded.")
-    # you can also remove .select() to load the full dataset (but may take longer time).
 
-    # 3. Run the full ingestion chain: chunk -> embed -> store
+    # 3. Run the full ingestion chain: dedup -> chunk -> dedup -> embed -> store
     ingestion_chain.invoke(documents)
 
     print()
     print("✅ Success! RAG database is ready.")
-    print("   You can now run:  streamlit run app.py")
+    print("   You can now start the backend:  cd backend && uvicorn app:app --port 8000")
 
 if __name__ == "__main__":
     build_vector_db()
