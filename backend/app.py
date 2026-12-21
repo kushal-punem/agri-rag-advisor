@@ -10,15 +10,13 @@ from contextlib import asynccontextmanager, AsyncExitStack
 from fastapi import FastAPI
 from pydantic import BaseModel
 from dotenv import load_dotenv
-from setup_rag import build_vector_db, get_embeddings, FAISS_INDEX_DIR
+from retrieval import build_search_query, format_docs, get_retrieval_chain
 
 from langchain_groq import ChatGroq
-from langchain_community.vectorstores import FAISS
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.messages import HumanMessage
 from langchain_core.output_parsers import StrOutputParser
-from langchain_core.runnables import RunnableLambda, RunnableParallel, RunnablePassthrough
-from sentence_transformers import CrossEncoder
+from langchain_core.runnables import RunnableLambda
 from langchain_mcp_adapters.client import MultiServerMCPClient
 from langgraph.graph import StateGraph,START,END
 
@@ -65,27 +63,8 @@ async def with_retries(func, *args, **kwargs):
  
 # --- INITIALIZATION ---
 
-def load_vector_db():
-    """Load the vector DB using a local HuggingFace embedding model (no API key needed)."""
-    if not (FAISS_INDEX_DIR / "index.faiss").exists():
-        logger.info(f"No FAISS index at {FAISS_INDEX_DIR}. Building it for the first time. This may take a minute...")
-        build_vector_db()
-
-    logger.info(f"Loading FAISS index from {FAISS_INDEX_DIR}")
-    return FAISS.load_local(
-        str(FAISS_INDEX_DIR),
-        get_embeddings(),
-        allow_dangerous_deserialization=True,
-    )
-
-vector_db = load_vector_db()
-
-#retrives top 10 and reranks the retrieved top 5
-CANDIDATE_K = int(os.getenv("RAG_CANDIDATE_K", "10"))
-RERANK_TOP_N = int(os.getenv("RAG_RERANK_TOP_N", "5"))
-retriever = vector_db.as_retriever(search_kwargs={"k": CANDIDATE_K})
-reranker = CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2")
- 
+# Loads the FAISS index, embedding model and reranker (see retrieval.py).
+retrieval_chain = get_retrieval_chain()
 
 # initializing Groq LLM (text/reasoning model)
 llm = ChatGroq(
@@ -170,35 +149,11 @@ def build_vision_messages(inputs: dict) -> list:
 
 
 vision_chain = RunnableLambda(build_vision_messages) | vision_llm | StrOutputParser()
- 
-# 2. Retrieval chain:
-#    rerank -> select top 5 -> construct a single context string for the LLM
-def rerank_top_n(inputs: dict) -> list:
-   
-    query = inputs["query"]
-    docs = inputs["docs"]
-    if not docs:
-        return []
-    pairs = [(query, doc.page_content) for doc in docs]
-    scores = reranker.predict(pairs)
-    ranked = sorted(zip(docs, scores), key=lambda pair: pair[1], reverse=True)
-    return [doc for doc, _ in ranked[:RERANK_TOP_N]]
- 
- 
-def format_docs(docs) -> str:
-    """context construction"""
-    if not docs:
-        return "No specific documents found. Rely on general organic agricultural knowledge."
-    return "\n\n".join(doc.page_content for doc in docs)
- 
- 
-# Returns the reranked Documents; the node formats them into one context string
-# for the LLM and also keeps them as separate chunks for evaluation.
-retrieval_chain = (
-    RunnableParallel(docs=retriever, query=RunnablePassthrough())
-    | RunnableLambda(rerank_top_n)
-)
- 
+
+# 2. Retrieval chain (retrieval.py): FAISS top-K -> rerank -> top-N Documents.
+#    The node formats them into one context string for the LLM and also keeps
+#    them as separate chunks for evaluation.
+
 # 3. Synthesis chain: prompt (all collected context) | llm | output parser
 SYSTEM_PROMPT = (
     "You are an expert Agricultural AI assistant specializing in organic and sustainable farming. "
@@ -323,15 +278,8 @@ async def retrieval_node(state:KissanState)->dict:
         return{}
 
     try:
-        if state.get("img_base64_list"):
-            search_query=(
-                f"organic chemical-free solutions for: {state['image_analysis']}. "
-                f"farmer question: {state['user_query']}"
-            )
-        else:
-            # Text-only request: search on the question alone, not on the
-            # no-image placeholder text.
-            search_query=f"organic chemical-free solutions. farmer question: {state['user_query']}"
+        image_analysis = state["image_analysis"] if state.get("img_base64_list") else None
+        search_query = build_search_query(state["user_query"], image_analysis)
 
         docs=await retrieval_chain.ainvoke(search_query)
         return{
