@@ -1,0 +1,22 @@
+# Direct dependencies of the backend. Edit this file, then regenerate the pinned
+# backend/requirements.txt with:
+#   uv pip compile backend/requirements.in --universal --python-version 3.11 -o backend/requirements.txt
+fastapi
+uvicorn[standard]
+pydantic
+python-dotenv
+requests
+langchain-groq
+langchain-community
+langchain-huggingface
+langchain-core
+langchain-text-splitters
+langgraph
+# 0.3.2 is the first release that declares it needs mcp<2; older releases
+# install alongside mcp 2.x and crash on import.
+langchain-mcp-adapters>=0.3.2
+fastmcp>=2.0
+sentence-transformers
+faiss-cpu
+# needed by setup_rag.py to (re)build the FAISS index
+datasets
