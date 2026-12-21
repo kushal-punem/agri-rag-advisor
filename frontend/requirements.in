@@ -1,0 +1,7 @@
+# Direct dependencies of the Streamlit frontend. Edit this file, then regenerate
+# the pinned frontend/requirements.txt with:
+#   uv pip compile frontend/requirements.in --universal --python-version 3.11 -o frontend/requirements.txt
+streamlit
+requests
+python-dotenv
+Pillow
