@@ -9,6 +9,11 @@ import requests
  
 load_dotenv()
 BACKEND_URL = os.getenv("BACKEND_URL", "http://localhost:8000")
+# Must not exceed the backend's MAX_IMAGES (the vision model accepts at most 3).
+MAX_IMAGES = int(os.getenv("MAX_IMAGES", "3"))
+# Photos are shrunk to fit this size before upload. Phone photos are often over
+# the backend's 4 MB limit, and the vision model doesn't need full resolution.
+MAX_UPLOAD_SIDE_PX = 1600
  
  
 def pil_to_base64(img: Image.Image) -> str:
@@ -19,8 +24,11 @@ def pil_to_base64(img: Image.Image) -> str:
     """
     if img.mode != "RGB":
         img = img.convert("RGB")
+    else:
+        img = img.copy()  # thumbnail() resizes in place; keep the displayed image intact
+    img.thumbnail((MAX_UPLOAD_SIDE_PX, MAX_UPLOAD_SIDE_PX))
     buffered = BytesIO()
-    img.save(buffered, format="JPEG")
+    img.save(buffered, format="JPEG", quality=85)
     return base64.b64encode(buffered.getvalue()).decode("utf-8")
  
  
@@ -100,6 +108,8 @@ st.divider()
 if st.button("🔍 Analyze Crop", use_container_width=False):
     if not images:
         st.error("Please upload a crop image first.")
+    elif len(images) > MAX_IMAGES:
+        st.error(f"Please upload at most {MAX_IMAGES} photos.")
     elif not location or not user_query:
         st.error("Please fill in both your location and your question.")
     else:

@@ -1,15 +1,18 @@
 
 import os
 import asyncio
+import base64
+import binascii
 import sys
 import logging
 from pathlib import Path
 from typing import TypedDict,Optional
 from contextlib import asynccontextmanager, AsyncExitStack
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 from dotenv import load_dotenv
 from errors import ApiError, describe_llm_error
 from retrieval import build_search_query, format_docs, get_retrieval_chain
@@ -385,21 +388,94 @@ async def lifespan(app: FastAPI):
  
  
 app = FastAPI(title="Crop Doctor API", lifespan=lifespan)
+
+
+@app.middleware("http")
+async def limit_body_size(request: Request, call_next):
+    """Reject an oversized request before its body is read into memory.
+
+    Relies on the Content-Length header, which requests and browsers send. A
+    chunked upload without it is still caught by the field limits, but only
+    after it has been read.
+    """
+    length = request.headers.get("content-length")
+    if length and length.isdigit() and int(length) > MAX_BODY_BYTES:
+        body = DiagnoseResponse(
+            error=f"The request is too large. Send at most {MAX_IMAGES} photos of up to {MAX_IMAGE_MB:g} MB each.",
+            error_code="request_too_large",
+        )
+        return JSONResponse(status_code=413, content=body.model_dump())
+    return await call_next(request)
+
+
+FIELD_LABELS = {"images_base64": "Photos", "user_query": "Question", "location": "Location"}
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid_request(request: Request, exc: RequestValidationError):
+    """Return validation errors in the same shape as other errors, with a readable message."""
+    first = exc.errors()[0]
+    loc = first.get("loc", ())
+    field = loc[1] if len(loc) > 1 else (loc[0] if loc else "request")
+    message = first.get("msg", "Invalid request").removeprefix("Value error, ")
+    body = DiagnoseResponse(
+        error=f"{FIELD_LABELS.get(field, field)}: {message}",
+        error_code="invalid_request",
+    )
+    return JSONResponse(status_code=422, content=body.model_dump())
  
  
+# --- REQUEST LIMITS ---
+# qwen/qwen3.8-27b accepts at most 3 images per request (Groq model docs); more
+# would fail at Groq with a confusing error.
+MAX_IMAGES = int(os.getenv("MAX_IMAGES", "3"))
+MAX_IMAGE_MB = float(os.getenv("MAX_IMAGE_MB", "4"))
+MAX_IMAGE_BYTES = int(MAX_IMAGE_MB * 1024 * 1024)
+MAX_IMAGE_BASE64_CHARS = MAX_IMAGE_BYTES * 4 // 3 + 4  # base64 is 4/3 the size of its bytes
+MAX_QUERY_CHARS = 1000
+MAX_LOCATION_CHARS = 200
+# Largest acceptable request body: all images at full size plus 64 KB for the rest.
+MAX_BODY_BYTES = MAX_IMAGES * MAX_IMAGE_BASE64_CHARS + 64 * 1024
+
+JPEG_MAGIC = b"\xff\xd8\xff"
+
+
 class DiagnoseRequest(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    # Base64-encoded JPEGs; optional (text-only requests skip image analysis).
     images_base64: Optional[list[str]] = None
-    user_query: str
-    location: str
-    evaluation_mode: bool = False
+    user_query: str = Field(min_length=1, max_length=MAX_QUERY_CHARS)
+    location: str = Field(min_length=1, max_length=MAX_LOCATION_CHARS)
+
+    @field_validator("images_base64")
+    @classmethod
+    def check_images(cls, images):
+        if not images:
+            return images
+        if len(images) > MAX_IMAGES:
+            raise ValueError(f"send at most {MAX_IMAGES} photos")
+        for n, image in enumerate(images, start=1):
+            # Check the size before decoding, so an oversized image is never decoded.
+            if len(image) > MAX_IMAGE_BASE64_CHARS:
+                raise ValueError(f"photo {n} is larger than {MAX_IMAGE_MB:g} MB")
+            try:
+                data = base64.b64decode(image, validate=True)
+            except (binascii.Error, ValueError):
+                raise ValueError(f"photo {n} is not valid base64") from None
+            # The vision request labels every image as JPEG (build_vision_messages).
+            if not data.startswith(JPEG_MAGIC):
+                raise ValueError(f"photo {n} is not a JPEG image")
+        return images
  
  
 class DiagnoseResponse(BaseModel):
     final_answer: Optional[str] = None
     # Set, with a non-2xx status, if image analysis or answer generation failed.
     # error is a message safe to show users; error_code is stable for clients:
-    # rate_limited (429, with Retry-After), ai_unavailable (503), image_rejected
-    # (422), server_misconfigured or internal_error (500).
+    # invalid_request (422), request_too_large (413), rate_limited (429, with
+    # Retry-After), ai_unavailable (503), image_rejected (422),
+    # server_misconfigured or internal_error (500).
     error: Optional[str] = None
     error_code: Optional[str] = None
     weather_soil_failed: bool = False
