@@ -1,12 +1,13 @@
 {
-  "name": "Python 3",
+  "name": "Kisaan AI",
   // Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
   "image": "mcr.microsoft.com/devcontainers/python:1-3.11-bookworm",
   "customizations": {
     "codespaces": {
       "openFiles": [
         "README.md",
-        "app.py"
+        "backend/app.py",
+        "frontend/app.py"
       ]
     },
     "vscode": {
@@ -17,17 +18,28 @@
       ]
     }
   },
-  "updateContentCommand": "[ -f packages.txt ] && sudo apt update && sudo apt upgrade -y && sudo xargs apt install -y <packages.txt; [ -f requirements.txt ] && pip3 install --user -r requirements.txt; pip3 install --user streamlit; echo '✅ Packages installed and Requirements met'",
+  "updateContentCommand": "pip3 install --user -r backend/requirements.txt -r frontend/requirements.txt && echo '✅ Packages installed'",
+  // Starts the backend and the UI side by side. Both need a .env file in the repo
+  // root with GROQ_API_KEY and OPENWEATHER_API_KEY (see README): the MCP weather
+  // server runs as a subprocess and reads its key from .env, not from the shell.
   "postAttachCommand": {
-    "server": "streamlit run app.py --server.enableCORS false --server.enableXsrfProtection false"
+    "backend": "cd backend && uvicorn app:app --port 8000",
+    // CORS/XSRF are disabled because the Codespaces port-forwarding proxy otherwise
+    // breaks Streamlit's file upload. Development use only.
+    "frontend": "streamlit run frontend/app.py --server.enableCORS false --server.enableXsrfProtection false"
   },
   "portsAttributes": {
+    "8000": {
+      "label": "Backend API",
+      "onAutoForward": "silent"
+    },
     "8501": {
       "label": "Application",
       "onAutoForward": "openPreview"
     }
   },
   "forwardPorts": [
+    8000,
     8501
   ]
 }
