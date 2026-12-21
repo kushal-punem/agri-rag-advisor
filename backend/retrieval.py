@@ -42,15 +42,16 @@ def load_vector_db() -> FAISS:
 def build_search_query(user_query: str, image_analysis: Optional[str] = None) -> str:
     """The text that is embedded and searched for.
 
-    Without an image, search on the question alone, not on the no-image
-    placeholder text.
+    - The question comes first. The embedding model reads only the first 256
+      tokens, so a long image analysis placed first would cut the question off.
+    - No "organic" wording is added: it pulled generic "what is organic farming"
+      chunks into the results. The synthesis prompt asks for organic advice instead.
+    - Without an image, search on the question alone, not on the no-image
+      placeholder text.
     """
     if image_analysis:
-        return (
-            f"organic chemical-free solutions for: {image_analysis}. "
-            f"farmer question: {user_query}"
-        )
-    return f"organic chemical-free solutions. farmer question: {user_query}"
+        return f"{user_query}\nImage analysis: {image_analysis}"
+    return user_query
 
 
 def format_docs(docs) -> str:
