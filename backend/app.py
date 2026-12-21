@@ -249,10 +249,9 @@ async def vision_node(state:KissanState)->dict:
 async def weather_soil_node(state:KissanState)->dict:
     """Non-critical node — degrades gracefully instead of crashing the graph.
     Weather and soil are fetched concurrently and degrade independently, so a
-    weather failure doesn't also discard the soil data."""
-    if state.get("error"):
-        return{}  # upstream already hard-failed, skip work
-
+    weather failure doesn't also discard the soil data.
+    Runs in parallel with vision_node (it only needs the location), so it can't
+    skip work when vision fails; synthesis_node checks for that error instead."""
     weather, soil = await asyncio.gather(
         _call_tool("get_weather", state["location"]),
         _call_tool("get_soil_condition", state["location"]),
@@ -320,10 +319,15 @@ builder.add_node("weather_soil_node", weather_soil_node)
 builder.add_node("retrieval_node", retrieval_node)
 builder.add_node("synthesis_node", synthesis_node)
 
+# Weather/soil needs only the location, so it runs alongside vision instead of
+# after it. Synthesis waits for both branches (the list form of add_edge is a join).
+#
+#   START ─┬─> vision_node ──> retrieval_node ─┬─> synthesis_node ─> END
+#          └─> weather_soil_node ──────────────┘
 builder.add_edge(START,"vision_node")
-builder.add_edge("vision_node","weather_soil_node")
-builder.add_edge("weather_soil_node","retrieval_node")
-builder.add_edge("retrieval_node","synthesis_node")
+builder.add_edge(START,"weather_soil_node")
+builder.add_edge("vision_node","retrieval_node")
+builder.add_edge(["retrieval_node","weather_soil_node"],"synthesis_node")
 builder.add_edge("synthesis_node",END)
 
 kisaan_graph = builder.compile()
