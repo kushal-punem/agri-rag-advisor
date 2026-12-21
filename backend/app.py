@@ -79,6 +79,8 @@ vision_llm = ChatGroq(
     api_key=groq_api_key,
     max_retries=GROQ_RETRY_MAX_ATTEMPTS - 1,
     timeout=GROQ_TIMEOUT_SECONDS,
+    # The prompt asks for under 100 words; this caps a runaway reply.
+    max_tokens=300,
 )
 
 mcp_client = MultiServerMCPClient(
@@ -127,17 +129,27 @@ async def _call_tool(name: str, location: str) -> str:
  
 # 1. Vision chain: prompt (text + N images)|vision_llm|output parser
 def build_vision_messages(inputs: dict) -> list:
+    # A short, fixed-format diagnosis instead of a free-form essay:
+    # - the vision model's free tier allows only 1,000 output tokens per minute,
+    #   and a free-form analysis used ~800 of them;
+    # - this text is also part of the search query, where a clear disease name
+    #   retrieves better than paragraphs of description.
+    # Answering the farmer's question is left to the synthesis step.
     content = [
         {
             "type": "text",
             "text": (
-                "You are an agricultural expert AI. You have been given "
-                f"{len(inputs['img_base64_list'])} photo(s) of the same crop/plant, "
+                "You are a plant pathologist. You have been given "
+                f"{len(inputs['img_base64_list'])} photo(s) of the same plant, "
                 "possibly from different angles or showing different affected areas. "
-                "Analyze them together. Identify: (1) the crop type, (2) any visible "
-                "diseases, pests, or nutrient deficiencies, (3) overall health status. "
-                "Be concise and specific. Also address the farmer's specific question: "
-                f"{inputs['user_query']}"
+                "Analyze them together. "
+                f"The farmer says: \"{inputs['user_query']}\"\n\n"
+                "Reply in exactly this format, in under 100 words:\n"
+                "Crop: <crop name>\n"
+                "Diagnosis: <the single most likely disease, pest or nutrient deficiency; "
+                "or \"Healthy\"; or \"Uncertain\">\n"
+                "Confidence: <high, medium or low>\n"
+                "Key signs: <one or two sentences on what you see that supports the diagnosis>"
             ),
         }
     ]
@@ -157,30 +169,46 @@ vision_chain = RunnableLambda(build_vision_messages) | vision_llm | StrOutputPar
 
 # 3. Synthesis chain: prompt (all collected context) | llm | output parser
 SYSTEM_PROMPT = (
-    "You are an expert Agricultural AI assistant specializing in organic and sustainable farming. "
-    "You always recommend chemical-free, eco-friendly solutions. "
-    "Format your response clearly using markdown with headings and bullet points."
+    "You are an agricultural advisor specializing in organic and sustainable farming. "
+    "You only recommend chemical-free, eco-friendly solutions. "
+    "Ground your advice in the reference knowledge you are given, and never invent "
+    "facts, product names, doses or statistics. "
+    "Format your response using markdown headings and bullet points."
 )
- 
+
+# Asks for a short answer built from the retrieved references. The earlier,
+# open-ended prompt produced ~900-word answers that were almost entirely the
+# model's own knowledge: RAGAS faithfulness 0.04 (evaluation/eval.py).
 SYNTHESIS_TEMPLATE = """
 A farmer has asked: "{user_query}"
- 
-**Data Collected:**
-- **Image Analysis:** {image_analysis}
+
+**Data collected:**
+- **Image analysis:** {image_analysis}
 - **Location:** {location}
-- **Current Weather:** {weather}
-- **Soil Condition:** {soil}
- 
-**Reference Knowledge (from organic farming database):**
+- **Current weather:** {weather}
+- **Soil:** {soil}
+
+**Reference knowledge (retrieved from the knowledge base):**
 {rag_context}
- 
-**Your Task:**
-1. Confirm the crop and any disease/issue identified from the image.
-2. Provide practical, **chemical-free/organic** treatment or care advice based on the reference knowledge.
-3. Adapt your advice specifically to the current weather and soil conditions mentioned above.
-4. Add preventive tips for future crop health.
- 
-Use clear markdown headings (##) and bullet points. Be practical and farmer-friendly.
+
+Write a short, practical answer of under 300 words, with these sections:
+
+## Diagnosis
+Confirm the crop and the problem from the image analysis.
+
+## What to do
+Organic, chemical-free steps. Base them on the reference knowledge. Mark any step
+that does not come from the reference knowledge with "(general advice)".
+
+## Your weather and soil
+One or two points that use the weather and soil data above. Leave this section
+out if both are "unavailable".
+
+## Prevention
+Two or three tips.
+
+If the reference knowledge does not cover this problem, say so in one sentence
+and keep the general advice brief.
 """
  
 synthesis_prompt = ChatPromptTemplate.from_messages([
