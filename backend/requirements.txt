@@ -121,7 +121,9 @@ fsspec==2026.9.0
 griffelib==2.4.1
     # via fastmcp-slim
 groq==1.7.0
-    # via langchain-groq
+    # via
+    #   -r backend/requirements.in
+    #   langchain-groq
 h11==0.16.0
     # via
     #   httpcore

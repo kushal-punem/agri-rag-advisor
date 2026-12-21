@@ -115,15 +115,23 @@ if st.button("🔍 Analyze Crop", use_container_width=False):
                     },
                     timeout=120,
                 )
-                response.raise_for_status()
-                result = response.json()
- 
+                # The backend reports failures with a non-2xx status and a JSON body
+                # whose "error" is safe to show. Anything else (e.g. a proxy's HTML
+                # error page) is raised as a request failure.
+                try:
+                    result = response.json()
+                except ValueError:
+                    result = {}
+                if not response.ok and not result.get("error"):
+                    response.raise_for_status()
+
                 if result.get("error"):
                     st.error(f"❌ {result['error']}")
-                    st.info(
-                        "💡 Tip: Make sure your GROQ_API_KEY is valid and the faiss_index folder "
-                        "exists (run setup_rag.py first)."
-                    )
+                    if result.get("error_code") == "server_misconfigured":
+                        st.info(
+                            "💡 Tip for the administrator: check GROQ_API_KEY and the model "
+                            "names in .env, and the backend logs."
+                        )
                 else:
                     answer = result.get("final_answer") or ""
                     if result.get("weather_soil_failed"):

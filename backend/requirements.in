@@ -7,6 +7,8 @@ pydantic
 python-dotenv
 requests
 langchain-groq
+# imported directly by errors.py to recognise rate-limit and connection errors
+groq
 langchain-community
 langchain-huggingface
 langchain-core

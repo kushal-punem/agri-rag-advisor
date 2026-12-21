@@ -8,8 +8,10 @@ from typing import TypedDict,Optional
 from contextlib import asynccontextmanager, AsyncExitStack
 
 from fastapi import FastAPI
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from dotenv import load_dotenv
+from errors import ApiError, describe_llm_error
 from retrieval import build_search_query, format_docs, get_retrieval_chain
 
 from langchain_groq import ChatGroq
@@ -242,7 +244,7 @@ class KissanState(TypedDict):
     final_answer:str
 
     # error tracking (hard-fail signal, set by vision_node or synthesis_node)
-    error:Optional[str]
+    error:Optional[ApiError]
 
 
 NO_IMAGE_ANALYSIS = (
@@ -271,8 +273,8 @@ async def vision_node(state:KissanState)->dict:
             "image_analysis":image_analysis
         }
     except Exception as e:
-        logger.error(f"vision_node hard-failed:{e}")
-        return{"error":f"Image analysis failed: {e}"}
+        logger.exception(f"vision_node hard-failed: {e}")
+        return{"error":describe_llm_error(e, "vision")}
 
 async def weather_soil_node(state:KissanState)->dict:
     """Non-critical node — degrades gracefully instead of crashing the graph.
@@ -337,8 +339,8 @@ async def synthesis_node(state:KissanState)->dict:
         })
         return {"final_answer":final_answer}
     except Exception as e:
-        logger.error(f"synthesis_node hard-failed: {e}")
-        return{"error":f"could not generate advice: {e}"}
+        logger.exception(f"synthesis_node hard-failed: {e}")
+        return{"error":describe_llm_error(e, "synthesis")}
 
 builder=StateGraph(KissanState)
 
@@ -394,7 +396,12 @@ class DiagnoseRequest(BaseModel):
  
 class DiagnoseResponse(BaseModel):
     final_answer: Optional[str] = None
+    # Set, with a non-2xx status, if image analysis or answer generation failed.
+    # error is a message safe to show users; error_code is stable for clients:
+    # rate_limited (429, with Retry-After), ai_unavailable (503), image_rejected
+    # (422), server_misconfigured or internal_error (500).
     error: Optional[str] = None
+    error_code: Optional[str] = None
     weather_soil_failed: bool = False
     retrieval_failed: bool = False
     rag_context: Optional[str] = None
@@ -413,11 +420,17 @@ async def diagnose(request: DiagnoseRequest):
         "user_query": request.user_query,
         "location": request.location,
     })
-    return DiagnoseResponse(
+    error = result.get("error")
+    body = DiagnoseResponse(
         final_answer=result.get("final_answer"),
-        error=result.get("error"),
+        error=error.message if error else None,
+        error_code=error.code if error else None,
         weather_soil_failed=result.get("weather_soil_failed", False),
         retrieval_failed=result.get("retrieval_failed", False),
         rag_context=result.get("rag_context"),
         rag_contexts=result.get("rag_contexts"),
     )
+    if error:
+        headers = {"Retry-After": str(error.retry_after)} if error.retry_after else None
+        return JSONResponse(status_code=error.status, content=body.model_dump(), headers=headers)
+    return body

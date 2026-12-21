@@ -94,11 +94,18 @@ def run_question(entry: dict, mode: str) -> dict:
         payload["images_base64"] = [image_to_base64(BASE_DIR / entry["image_path"])]
 
     start = time.monotonic()
+    retry_after = None
     try:
         response = requests.post(f"{BACKEND_URL}/diagnose", json=payload, timeout=REQUEST_TIMEOUT_SECONDS)
-        response.raise_for_status()
-        data = response.json()
+        try:
+            data = response.json()
+        except ValueError:
+            data = {}
+        # The backend reports pipeline failures as a non-2xx status with "error" in the body.
+        if not response.ok and not data.get("error"):
+            response.raise_for_status()
         error = data.get("error")
+        retry_after = response.headers.get("Retry-After")
     except Exception as e:
         data, error = {}, f"{type(e).__name__}: {e}"
     latency = time.monotonic() - start
@@ -114,6 +121,8 @@ def run_question(entry: dict, mode: str) -> dict:
         "final_answer": answer,
         "rag_contexts": contexts,
         "error": error,
+        "error_code": data.get("error_code"),
+        "retry_after_s": int(retry_after) if retry_after and retry_after.isdigit() else None,
         "weather_soil_failed": data.get("weather_soil_failed"),
         "retrieval_failed": data.get("retrieval_failed"),
         "latency_s": round(latency, 1),
@@ -129,9 +138,13 @@ def is_answered(row) -> bool:
     return bool(row and row["final_answer"] and not row["error"])
 
 
-def is_daily_limit(error: str) -> bool:
-    """Groq reports daily limits as e.g. 'tokens per day (TPD)' or 'requests per day (RPD)'."""
-    return "per day" in error
+def is_daily_limit(row: dict) -> bool:
+    """A rate limit that won't clear within a minute: in practice a daily limit.
+
+    Short per-minute limits are already retried inside the backend (the Groq SDK
+    honours retry-after of up to a minute), so they don't reach this point.
+    """
+    return row.get("error_code") == "rate_limited" and (row.get("retry_after_s") or 0) > 60
 
 
 def run_pipeline(entries: list, rows: dict, mode: str, path: Path, pause: float) -> None:
@@ -144,7 +157,7 @@ def run_pipeline(entries: list, rows: dict, mode: str, path: Path, pause: float)
         save_results(path, mode, rows)  # save after each question, so a crash loses nothing
         if row["error"]:
             print(f"      FAILED: {row['error'][:200]}")
-            if is_daily_limit(row["error"]):
+            if is_daily_limit(row):
                 # Every later request would fail too, and each failure still
                 # spends requests on retries.
                 print("\nStopped: a Groq daily limit was reached. Run again later to continue; "
