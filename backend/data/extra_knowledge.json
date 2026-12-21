@@ -1,0 +1,47 @@
+[
+  {
+    "question": "What causes black rot of grapes and what are its symptoms?",
+    "answer": "Black rot is caused by the fungus Guignardia bidwellii and is one of the most serious grape diseases in the eastern United States. Leaves develop reddish-brown, circular spots on the upper surface, with brown centres and small black fruiting bodies (pycnidia). Infected berries turn dark brown, become covered with black pycnidia, and shrivel into hard, black mummies.",
+    "source": "https://extension.psu.edu/grape-disease-black-rot"
+  },
+  {
+    "question": "When does grape black rot infect, and what weather favours it?",
+    "answer": "Infection depends on temperature and how long leaves stay wet after rain: about 24 hours of wetness at 50°F (10°C), down to 6 hours at 80°F (27°C). Fruit can be infected from mid-bloom until the berries colour, and the most serious fruit infections happen once berries are pea-sized or larger. The fungus overwinters in mummified fruit on the vineyard floor, in old clusters and in cane lesions; spring rains spread its spores to leaves, blossoms and young fruit.",
+    "source": "https://extension.psu.edu/grape-disease-black-rot"
+  },
+  {
+    "question": "How can black rot of grapes be managed without chemicals?",
+    "answer": "Sanitation is the main control: remove infected prunings and mummified berries and burn or bury them before spring growth starts, because they carry the fungus into the next season. Planting resistant grape varieties is strongly suggested. Where sprays are used, they are timed early in the season to prevent the first infections.",
+    "source": "https://extension.psu.edu/grape-disease-black-rot"
+  },
+  {
+    "question": "What causes strawberry leaf scorch and what are its symptoms?",
+    "answer": "Leaf scorch is caused by the fungus Diplocarpon earlianum (also called Marssonina fragariae). Irregular dark purple spots, about 2-5 mm across, form on the upper leaf surface and can look like drops of tar; their centres stay purple. Badly affected leaves turn brown, dry up and curl at the margins, giving a burnt or scorched look. Runners, fruit stalks, caps, petioles and fruit can also be infected: fruit may show discoloured streaks or sunken lesions, and severe infections can kill flowers and fruit.",
+    "source": "https://content.ces.ncsu.edu/leaf-scorch-of-strawberry ; https://ipm.ucanr.edu/home-and-landscape/leaf-scorch-of-strawberries/"
+  },
+  {
+    "question": "What conditions favour strawberry leaf scorch, and how does it spread?",
+    "answer": "Leaf scorch is favoured by leaves staying wet in warm weather (68-86°F, about 20-30°C) and by overhead irrigation. The fungus survives on dead strawberry leaves and debris on the soil and in plantings kept for several years. Its spores are spread by wind and splashing rain or irrigation water.",
+    "source": "https://content.ces.ncsu.edu/leaf-scorch-of-strawberry ; https://ipm.ucanr.edu/home-and-landscape/leaf-scorch-of-strawberries/"
+  },
+  {
+    "question": "How can strawberry leaf scorch be managed without chemicals?",
+    "answer": "Plant in a sunny, open site with good air drainage, ideally on a raised bed, and space plants so they dry quickly; control weeds. Use drip or furrow irrigation instead of overhead sprinklers, and water in the morning. Avoid extra nitrogen in spring, which can make the disease worse. Remove old foliage and plant debris after harvest or at the end of the season, and consider growing strawberries as an annual crop. Where leaf scorch has been a problem or conditions are often wet, choose resistant varieties. Fungicides, if used, should only be combined with these cultural controls.",
+    "source": "https://content.ces.ncsu.edu/leaf-scorch-of-strawberry ; https://ipm.ucanr.edu/home-and-landscape/leaf-scorch-of-strawberries/"
+  },
+  {
+    "question": "What causes bacterial spot of pepper and what are its symptoms?",
+    "answer": "Bacterial spot of pepper is caused by a bacterium, Xanthomonas (X. campestris pv. vesicatoria), not by a fungus. On leaves it starts as small, angular spots on the underside, about 6 mm across, that are water-soaked at first and later turn brown. Stems can develop long, raised cankers. On fruit the spots are circular, brown and raised, with a cracked, rough, wart-like surface.",
+    "source": "https://ipm.ucanr.edu/agriculture/peppers/bacterial-spot/"
+  },
+  {
+    "question": "What conditions favour bacterial spot of pepper, and how does it spread?",
+    "answer": "Bacterial spot is favoured by high humidity and water on the plant surface, and symptoms develop fastest at 68°F (20°C) or above. The bacterium is carried on seed and spreads with infected seed or transplants. It does not survive in soil once the infected plant residue has decomposed.",
+    "source": "https://ipm.ucanr.edu/agriculture/peppers/bacterial-spot/"
+  },
+  {
+    "question": "How can bacterial spot of pepper be managed without chemicals?",
+    "answer": "Start with pathogen-tested or treated seed, or disease-free transplants. Rotate out of peppers for at least one year so infected residue can break down. Use drip or furrow irrigation instead of overhead sprinklers to keep leaves dry. Copper sprays are only worthwhile under high disease pressure, and some bacterial populations have become resistant to copper, so they should not be relied on alone.",
+    "source": "https://ipm.ucanr.edu/agriculture/peppers/bacterial-spot/"
+  }
+]

@@ -3,6 +3,7 @@ Run once before starting app.py:
 python setup_rag.py
 """
 import os
+import json
 from pathlib import Path
 from dotenv import load_dotenv
 from langchain_core.documents import Document
@@ -19,6 +20,24 @@ load_dotenv()
 REPO_ROOT = Path(__file__).resolve().parent.parent
 FAISS_INDEX_DIR = Path(os.getenv("FAISS_INDEX_DIR", REPO_ROOT / "faiss_index")).resolve()
 EMBEDDING_MODEL_NAME = "all-MiniLM-L6-v2"
+
+# Hand-written Q&A for diseases the KisanVaani dataset doesn't cover (grape
+# black rot, strawberry leaf scorch, pepper bacterial spot), each based on a
+# university extension fact sheet named in its "source" field.
+EXTRA_KNOWLEDGE_PATH = Path(__file__).resolve().parent / "data" / "extra_knowledge.json"
+
+
+def format_qa(question: str, answer: str) -> str:
+    """The text format every knowledge-base entry is stored and searched in."""
+    return f"Crop Issue/Question: {question}\nSolution/Answer: {answer}"
+
+
+def load_extra_knowledge() -> list[Document]:
+    entries = json.loads(EXTRA_KNOWLEDGE_PATH.read_text(encoding="utf-8"))
+    return [
+        Document(page_content=format_qa(e["question"], e["answer"]), metadata={"source": e["source"]})
+        for e in entries
+    ]
 
 _embeddings = None
 
@@ -100,16 +119,16 @@ def build_vector_db():
     # size as the first 2,000 rows were, so building stays fast.
     documents = []
     for row in hf_dataset:
-        text_content = (
-            f"Crop Issue/Question: {row['question']}\n"
-            f"Solution/Answer: {row['answers']}"
-        )
         doc = Document(
-            page_content=text_content,
+            page_content=format_qa(row["question"], row["answers"]),
             metadata={"source": "HuggingFace: KisanVaani/agriculture-qa-english-only"},
         )
         documents.append(doc)
     print(f"   → {len(documents)} documents loaded.")
+
+    extra = load_extra_knowledge()
+    documents.extend(extra)
+    print(f"   → {len(extra)} extra documents added from {EXTRA_KNOWLEDGE_PATH.name}.")
 
     # 3. Run the full ingestion chain: dedup -> chunk -> dedup -> embed -> store
     ingestion_chain.invoke(documents)
