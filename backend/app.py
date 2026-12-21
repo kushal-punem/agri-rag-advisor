@@ -66,16 +66,21 @@ async def with_retries(func, *args, **kwargs):
 # Loads the FAISS index, embedding model and reranker (see retrieval.py).
 retrieval_chain = get_retrieval_chain()
 
+# Groq retires models from time to time (qwen/qwen3.6-27b was shut down on
+# 2026-09-14), so both names can be changed in .env without a code change.
+TEXT_MODEL = os.getenv("GROQ_TEXT_MODEL", "openai/gpt-oss-120b")
+VISION_MODEL = os.getenv("GROQ_VISION_MODEL", "qwen/qwen3.8-27b")
+
 # initializing Groq LLM (text/reasoning model)
 llm = ChatGroq(
-    model="openai/gpt-oss-120b",
+    model=TEXT_MODEL,
     temperature=0.3,
     api_key=groq_api_key,
 )
 
-# vision model 
+# vision model
 vision_llm = ChatGroq(
-    model="qwen/qwen3.6-27b",
+    model=VISION_MODEL,
     temperature=0.3,
     api_key=groq_api_key,
 )
