@@ -129,6 +129,11 @@ def is_answered(row) -> bool:
     return bool(row and row["final_answer"] and not row["error"])
 
 
+def is_daily_limit(error: str) -> bool:
+    """Groq reports daily limits as e.g. 'tokens per day (TPD)' or 'requests per day (RPD)'."""
+    return "per day" in error
+
+
 def run_pipeline(entries: list, rows: dict, mode: str, path: Path, pause: float) -> None:
     todo = [e for e in entries if not is_answered(rows.get(e["id"]))]
     print(f"Run: {len(todo)} question(s) to send to {BACKEND_URL}/diagnose ({mode} mode)")
@@ -139,6 +144,12 @@ def run_pipeline(entries: list, rows: dict, mode: str, path: Path, pause: float)
         save_results(path, mode, rows)  # save after each question, so a crash loses nothing
         if row["error"]:
             print(f"      FAILED: {row['error'][:200]}")
+            if is_daily_limit(row["error"]):
+                # Every later request would fail too, and each failure still
+                # spends requests on retries.
+                print("\nStopped: a Groq daily limit was reached. Run again later to continue; "
+                      "answered questions are skipped.")
+                break
         if n < len(todo):
             time.sleep(pause)  # stay under the free tier's tokens-per-minute limit
 
