@@ -43,24 +43,16 @@ if not logger.handlers:
     logger.addHandler(_file_handler)
     logger.addHandler(_console_handler)
 
-# --- RETRY CONFIG ---
+# --- RETRY / TIMEOUT CONFIG ---
+# Retries are left to the Groq SDK. It retries only errors that can succeed on a
+# second try (rate limits, timeouts, 5xx, connection errors), backs off
+# exponentially and honours the server's retry-after header. It does not retry
+# errors such as an invalid API key (401) or a bad request (400).
 GROQ_RETRY_MAX_ATTEMPTS = int(os.getenv("GROQ_RETRY_MAX_ATTEMPTS", "3"))
-GROQ_RETRY_BACKOFF_BASE = int(os.getenv("GROQ_RETRY_BACKOFF_BASE", "2"))
+# langchain-groq passes no timeout to the SDK by default, so a stuck request
+# would wait forever.
+GROQ_TIMEOUT_SECONDS = float(os.getenv("GROQ_TIMEOUT_SECONDS", "30"))
 
-async def with_retries(func, *args, **kwargs):
-    """Awaits func with exponential backoff retries. Raises the last exception if all attempts fail.
-    Uses asyncio.sleep so a backing-off request doesn't block other requests."""
-    last_exception = None
-    for attempt in range(1, GROQ_RETRY_MAX_ATTEMPTS + 1):
-        try:
-            return await func(*args, **kwargs)
-        except Exception as e:
-            last_exception = e
-            logger.warning(f"Attempt {attempt}/{GROQ_RETRY_MAX_ATTEMPTS} failed: {e}")
-            if attempt < GROQ_RETRY_MAX_ATTEMPTS:
-                await asyncio.sleep(GROQ_RETRY_BACKOFF_BASE ** attempt)
-    raise last_exception
- 
 # --- INITIALIZATION ---
 
 # Loads the FAISS index, embedding model and reranker (see retrieval.py).
@@ -76,6 +68,8 @@ llm = ChatGroq(
     model=TEXT_MODEL,
     temperature=0.3,
     api_key=groq_api_key,
+    max_retries=GROQ_RETRY_MAX_ATTEMPTS - 1,
+    timeout=GROQ_TIMEOUT_SECONDS,
 )
 
 # vision model
@@ -83,6 +77,8 @@ vision_llm = ChatGroq(
     model=VISION_MODEL,
     temperature=0.3,
     api_key=groq_api_key,
+    max_retries=GROQ_RETRY_MAX_ATTEMPTS - 1,
+    timeout=GROQ_TIMEOUT_SECONDS,
 )
 
 mcp_client = MultiServerMCPClient(
@@ -238,13 +234,10 @@ async def vision_node(state:KissanState)->dict:
             }
 
         # Image provided → perform vision analysis
-        image_analysis=await with_retries(
-            vision_chain.ainvoke,{
-                "user_query":state["user_query"],
-                "img_base64_list":img_base64_list
-
-            }
-        )
+        image_analysis=await vision_chain.ainvoke({
+            "user_query":state["user_query"],
+            "img_base64_list":img_base64_list,
+        })
         return{
             "img_base64_list":img_base64_list,
             "image_analysis":image_analysis
@@ -307,16 +300,14 @@ async def synthesis_node(state:KissanState)->dict:
         return {}
 
     try:
-        final_answer=await with_retries(
-            synthesis_chain.ainvoke,{
-                "user_query": state["user_query"],
-                "image_analysis": state["image_analysis"],
-                "location": state["location"],
-                "weather": state["weather"],
-                "soil": state["soil"],
-                "rag_context": state["rag_context"],
-            },
-        )
+        final_answer=await synthesis_chain.ainvoke({
+            "user_query": state["user_query"],
+            "image_analysis": state["image_analysis"],
+            "location": state["location"],
+            "weather": state["weather"],
+            "soil": state["soil"],
+            "rag_context": state["rag_context"],
+        })
         return {"final_answer":final_answer}
     except Exception as e:
         logger.error(f"synthesis_node hard-failed: {e}")
