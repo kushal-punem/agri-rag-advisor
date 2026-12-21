@@ -7,8 +7,8 @@ whether the returned chunks are about the right disease.
 
 A chunk counts as relevant when it mentions both the crop and the disease
 (for the healthy-tomato category, just the crop), using the keywords in
-CATEGORY_TERMS below. Keyword matching is a cheap proxy for relevance: it can
-miss a chunk that describes a disease without naming it. It is meant for quick,
+categories.py. Keyword matching is a cheap proxy for relevance: it can miss a
+chunk that describes a disease without naming it. It is meant for quick,
 repeatable before/after comparisons; eval.py does the LLM-judged scoring.
 
 Metrics, averaged over the golden questions:
@@ -21,7 +21,6 @@ Usage (from the repo root, with the backend requirements installed):
     python evaluation/retrieval_eval.py
 """
 import json
-import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -29,6 +28,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE_DIR.parent / "backend"))
 
+from categories import CATEGORY_TERMS, first_relevant_rank, mentions_any  # noqa: E402
 from retrieval import (  # noqa: E402  (needs the sys.path entry above)
     CANDIDATE_K,
     RERANK_TOP_N,
@@ -39,52 +39,23 @@ from retrieval import (  # noqa: E402  (needs the sys.path entry above)
 GOLDEN_DATASET_PATH = BASE_DIR / "golden_dataset.json"
 RESULTS_PATH = BASE_DIR / "retrieval_eval_results.json"
 
-# category -> (crop keywords, disease keywords). Matched case-insensitively as substrings.
-CATEGORY_TERMS = {
-    "Apple___Apple_scab": (["apple"], ["scab", "venturia"]),
-    "Corn__maize____Common_rust_": (["maize", "corn"], ["rust", "puccinia"]),
-    "Grape___Black_rot": (["grape", "vine"], ["black rot", "guignardia"]),
-    "Pepper,_bell___Bacterial_spot": (["pepper", "capsicum"], ["bacterial spot", "xanthomonas"]),
-    "Potato___Early_blight": (["potato"], ["early blight", "alternaria"]),
-    "Potato___Late_blight": (["potato"], ["late blight", "phytophthora"]),
-    "Strawberry___Leaf_scorch": (["strawberr"], ["leaf scorch", "diplocarpon"]),
-    "Tomato___Early_blight": (["tomato"], ["early blight", "alternaria"]),
-    "Tomato___Late_blight": (["tomato"], ["late blight", "phytophthora"]),
-    "Tomato___healthy": (["tomato"], []),
-}
-
 
 def load_golden_dataset() -> list:
-    """The golden dataset contains // comments, which plain json can't read."""
-    text = GOLDEN_DATASET_PATH.read_text(encoding="utf-8")
-    return json.loads(re.sub(r"^\s*//.*$", "", text, flags=re.MULTILINE))
-
-
-def mentions_any(text: str, terms: list) -> bool:
-    return any(term in text for term in terms)
+    return json.loads(GOLDEN_DATASET_PATH.read_text(encoding="utf-8"))
 
 
 def evaluate_question(entry: dict, docs: list) -> dict:
-    crop_terms, disease_terms = CATEGORY_TERMS[entry["category"]]
+    crop_terms, _ = CATEGORY_TERMS[entry["category"]]
     chunks = [doc.page_content for doc in docs]
-    lowered = [chunk.lower() for chunk in chunks]
-
-    first_relevant_rank = None
-    for rank, text in enumerate(lowered, start=1):
-        relevant = mentions_any(text, crop_terms) and (
-            not disease_terms or mentions_any(text, disease_terms)
-        )
-        if relevant:
-            first_relevant_rank = rank
-            break
+    rank = first_relevant_rank(chunks, entry["category"])
 
     return {
         "id": entry["id"],
         "category": entry["category"],
         "user_query": entry["user_query"],
-        "hit": first_relevant_rank is not None,
-        "reciprocal_rank": 1 / first_relevant_rank if first_relevant_rank else 0.0,
-        "crop_hit": any(mentions_any(text, crop_terms) for text in lowered),
+        "hit": rank is not None,
+        "reciprocal_rank": 1 / rank if rank else 0.0,
+        "crop_hit": any(mentions_any(chunk, crop_terms) for chunk in chunks),
         "num_chunks": len(chunks),
         "num_duplicates": len(chunks) - len(set(chunks)),
         "chunks": [chunk[:160] for chunk in chunks],

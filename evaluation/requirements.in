@@ -1,0 +1,9 @@
+# Direct dependencies of the evaluation scripts. Edit this file, then regenerate
+# the pinned evaluation/requirements.txt with:
+#   uv pip compile evaluation/requirements.in --universal --python-version 3.11 -o evaluation/requirements.txt
+# retrieval_eval.py also needs the backend requirements (it runs the backend's retrieval code).
+ragas
+datasets
+requests
+langchain-groq
+python-dotenv
