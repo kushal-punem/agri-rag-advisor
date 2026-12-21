@@ -24,7 +24,16 @@ SOIL_DATABASE = {
     "andhra pradesh": "Black and red loamy soil",
     "tamil nadu": "Red loam and alluvial, varies by region",
     "west bengal": "Alluvial soil, good for paddy cultivation",
+    "uttar pradesh": "Alluvial soil of the Gangetic plain, fertile but often low in nitrogen",
+    "haryana": "Alluvial soil, loam to sandy loam, sandier in the south-west",
+    "himachal pradesh": "Mountain and hill soils, loamy and rich in organic matter, often acidic",
+    "jammu and kashmir": "Mountain soils, with karewa (old lake-bed) soils in the Kashmir valley",
+    "kashmir": "Mountain soils, with karewa (old lake-bed) soils in the Kashmir valley",
+    "telangana": "Red sandy soils and black cotton soils",
+    "madhya pradesh": "Black cotton soil on the Malwa plateau, red and yellow soils in the east",
 }
+
+DEFAULT_SOIL = "Standard Loamy Soil"
 
 
 OPENWEATHER_URL = "https://api.openweathermap.org/data/2.5/weather"
@@ -68,15 +77,20 @@ def get_weather(location: str) -> str:
 
 @mcp.tool()
 def get_soil_condition(location: str) -> str:
-    """Look up the soil typefor a given Indian state or city.
+    """Look up the soil type for a given Indian state or city.
     Args:
-        location: City or state name
+        location: City and/or state, e.g. "Nashik, Maharashtra, India"
     Returns:
         A short description of the typical local soil type.
         Falls back to a generic default if the location isn't in the lookup table.
     """
-    city = location.lower().split(",")[0].strip()
-    return SOIL_DATABASE.get(city, "Standard Loamy Soil")
+    # Check each comma-separated part, most specific first, so a city in the
+    # table wins over its state, and an unlisted city falls back to its state.
+    for part in location.lower().split(","):
+        soil = SOIL_DATABASE.get(part.strip())
+        if soil:
+            return soil
+    return DEFAULT_SOIL
 
 
 if __name__ == "__main__":
