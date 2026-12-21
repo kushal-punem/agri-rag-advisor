@@ -56,22 +56,33 @@ def get_weather(location: str) -> str:
 
     # params= URL-encodes the location (e.g. '&', '#', spaces), and HTTPS keeps
     # the API key off the wire in plaintext.
-    response = requests.get(
-        OPENWEATHER_URL,
-        params={"q": location, "appid": weather_api_key, "units": "metric"},
-        timeout=10,
-    )
+    #
+    # Error messages must never include the request URL: it contains the API
+    # key (appid=...), and requests puts the full URL into its exception text,
+    # which would then be written to the backend logs. Hence `from None` below.
+    try:
+        response = requests.get(
+            OPENWEATHER_URL,
+            params={"q": location, "appid": weather_api_key, "units": "metric"},
+            timeout=10,
+        )
+    except requests.RequestException as e:
+        raise ToolError(f"Could not reach OpenWeatherMap ({type(e).__name__}).") from None
+
+    if response.status_code == 401:
+        raise ToolError("OpenWeatherMap rejected the API key (HTTP 401). New keys can take a while to activate.")
     if response.status_code == 404:
         raise ToolError(f"Location not found by OpenWeatherMap: {location!r}")
-    response.raise_for_status()
+    if not response.ok:
+        raise ToolError(f"OpenWeatherMap request failed with HTTP {response.status_code}.")
 
-    res = response.json()
     try:
+        res = response.json()
         temp = res["main"]["temp"]
         humidity = res["main"]["humidity"]
         desc = res["weather"][0]["description"]
-    except (KeyError, IndexError, TypeError) as e:
-        raise ToolError(f"Unexpected OpenWeatherMap response: {e}") from e
+    except (ValueError, KeyError, IndexError, TypeError) as e:
+        raise ToolError(f"Unexpected OpenWeatherMap response: {type(e).__name__}: {e}") from None
     return f"Temperature: {temp}°C, Humidity: {humidity}%, Condition: {desc.capitalize()}"
 
 
